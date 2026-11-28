@@ -172,7 +172,8 @@ public class WorkoutService {
     }
 
     /**
-     * Starts a workout from an own routine, given directly or through a day of an own program. Every exercise of the
+     * Starts a workout from an own routine, given directly or through a day of an own program. A routine given
+     * directly is linked to the day of the active program it is due on, if any. Every exercise of the
      * routine becomes an entry in the routine's order with its targets copied as snapshots; soft deleted exercises
      * are skipped. The start time is server time.
      * @param userId Id of the requesting user.
@@ -192,18 +193,21 @@ public class WorkoutService {
         }
 
         Long routineId = request.routineId();
+        Long programDayId = request.programDayId();
         if (routineId == null) {
-            routineId = programService.findRoutineIdOfUserProgramDay(userId, request.programDayId());
+            routineId = programService.findRoutineIdOfUserProgramDay(userId, programDayId);
             if (routineId == null) {
-                throw new RestDayNotStartableException("Program day " + request.programDayId() + " is a rest day");
+                throw new RestDayNotStartableException("Program day " + programDayId + " is a rest day");
             }
+        } else {
+            programDayId = programService.findDueProgramDayIdOfRoutine(userId, routineId);
         }
         RoutineDetailResponse routine = routineService.findDetailedUserRoutine(userId, routineId);
 
         Workout workout = new Workout();
         workout.setUserId(userId);
         workout.setRoutineId(routineId);
-        workout.setProgramDayId(request.programDayId());
+        workout.setProgramDayId(programDayId);
         workout.setName(routine.name());
         workout.setStartedAt(Instant.now());
         workout.setStatus(WorkoutStatus.IN_PROGRESS);

@@ -1,17 +1,23 @@
 package de.phil.fitness.backend.program.service;
 
+import de.phil.fitness.backend.program.dto.ActiveProgramResponse;
 import de.phil.fitness.backend.program.dto.CreateProgramRequest;
+import de.phil.fitness.backend.program.dto.CurrentDayResponse;
+import de.phil.fitness.backend.program.dto.ProgramDayResponse;
 import de.phil.fitness.backend.program.dto.ProgramDetailResponse;
 import de.phil.fitness.backend.program.dto.ProgramResponse;
 import de.phil.fitness.backend.program.dto.UpdateProgramDayRequest;
 import de.phil.fitness.backend.program.dto.UpdateProgramRequest;
+import de.phil.fitness.backend.program.exception.ActiveProgramNotFoundException;
 import de.phil.fitness.backend.program.exception.PresetProgramNotFoundException;
 import de.phil.fitness.backend.program.exception.ProgramDayNotFoundException;
 import de.phil.fitness.backend.program.exception.ProgramLimitReachedException;
 import de.phil.fitness.backend.program.exception.UserProgramNotFoundException;
+import de.phil.fitness.backend.program.exception.WorkoutInProgressException;
 import de.phil.fitness.backend.program.mapper.ProgramMapper;
 import de.phil.fitness.backend.program.model.Program;
 import de.phil.fitness.backend.program.model.ProgramDay;
+import de.phil.fitness.backend.program.repository.ProgramPosition;
 import de.phil.fitness.backend.program.repository.ProgramRepository;
 import de.phil.fitness.backend.routine.service.RoutineService;
 import org.springframework.context.i18n.LocaleContextHolder;
@@ -20,8 +26,10 @@ import org.springframework.stereotype.Service;
 import java.text.Collator;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 @Service
 public class ProgramService {
@@ -68,22 +76,100 @@ public class ProgramService {
     }
 
     /**
-     * Retrieves the active program of a user including its days.
+     * Retrieves the active program of a user including its days and its current day. The current day follows the day
+     * of the newest workout of the program, unless the user set a day by hand after that workout started. Without
+     * either it is the first day.
      * @param userId Id of the requesting user.
-     * @return The active program with its days, empty if the user has none.
+     * @return The active program with its days and current day, empty if the user has none.
      */
     @Transactional(readOnly = true)
-    public Optional<ProgramDetailResponse> findActiveUserProgram(Long userId) {
+    public Optional<ActiveProgramResponse> findActiveUserProgram(Long userId) {
         Optional<Program> program = programRepository.getActiveUserProgram(userId);
         if (program.isEmpty()) {
             return Optional.empty();
         }
-        Set<Long> routineIds = program.get().getDays().stream()
+        List<ProgramDay> days = program.get().getDays();
+        Set<Long> routineIds = days.stream()
                 .map(ProgramDay::getRoutineId)
                 .filter(Objects::nonNull)
                 .collect(Collectors.toSet());
 
-        return Optional.of(programMapper.toProgramDetailResponse(program.get(), routineService.findSummariesByRoutineId(routineIds)));
+        ProgramPosition workout = programRepository.findNewestWorkoutPosition(userId, program.get().getId()).orElse(null);
+        ProgramPosition manual = programRepository.findManualPosition(program.get().getId()).orElse(null);
+        int n = days.size();
+        int current = 0;
+        if (manual != null && (workout == null || manual.getSetAt().isAfter(workout.getSetAt()))) {
+            current = IntStream.range(0, n)
+                    .filter(i -> days.get(i).getId().equals(manual.getDayId()))
+                    .findFirst()
+                    .orElseThrow();
+        } else if (workout != null) {
+            int trained = IntStream.range(0, n)
+                    .filter(i -> days.get(i).getId().equals(workout.getDayId()))
+                    .findFirst()
+                    .orElseThrow();
+            current = (trained + 1) % n;
+        }
+        Long nextTrainingDayId = null;
+        if (days.get(current).getRoutineId() == null) {
+            for (int step = 1; step < n && nextTrainingDayId == null; step++) {
+                ProgramDay day = days.get((current + step) % n);
+                if (day.getRoutineId() != null) {
+                    nextTrainingDayId = day.getId();
+                }
+            }
+        }
+        CurrentDayResponse currentDay = new CurrentDayResponse(days.get(current).getId(), days.get((current + 1) % n).getId(), nextTrainingDayId);
+
+        return Optional.of(new ActiveProgramResponse(
+                programMapper.toProgramDetailResponse(program.get(), routineService.findSummariesByRoutineId(routineIds)),
+                currentDay));
+    }
+
+    /**
+     * Finds the day of the active program a workout started from a routine belongs to: the current day if it holds
+     * this routine, or on a rest day the next training day if it holds this routine. Used by the "workout" slice.
+     * @param userId Id of the requesting user.
+     * @param routineId Id of the started routine.
+     * @return Id of the matching day, null if the routine is not the one due in the active program.
+     */
+    @Transactional(readOnly = true)
+    public Long findDueProgramDayIdOfRoutine(Long userId, Long routineId) {
+        return findActiveUserProgram(userId)
+                .flatMap(active -> {
+                    Long dueDayId = active.currentDay().nextTrainingDayId() != null
+                            ? active.currentDay().nextTrainingDayId()
+                            : active.currentDay().dayId();
+                    return active.program().days().stream()
+                            .filter(day -> day.id().equals(dueDayId) && day.routine() != null && day.routine().id().equals(routineId))
+                            .map(ProgramDayResponse::id)
+                            .findFirst();
+                })
+                .orElse(null);
+    }
+
+    /**
+     * Sets the day the active program continues at, used for "Rest Day Done" and for skipping a day without training.
+     * @param userId Id of the requesting user.
+     * @param dayId Id of a day of the active program.
+     * @return The active program with its new current day.
+     * @throws ActiveProgramNotFoundException if the user has no active program
+     * @throws ProgramDayNotFoundException if the day does not belong to the active program
+     * @throws WorkoutInProgressException if the user has a workout in progress, its start would be older than the
+     *         manual position and lose against it
+     */
+    @Transactional
+    public ActiveProgramResponse setCurrentDayOfActiveProgram(Long userId, Long dayId) {
+        Program program = programRepository.getActiveUserProgram(userId)
+                .orElseThrow(() -> new ActiveProgramNotFoundException("User " + userId + " has no active program"));
+        if (program.getDays().stream().noneMatch(day -> day.getId().equals(dayId))) {
+            throw new ProgramDayNotFoundException("The day with id " + dayId + " does not belong to program " + program.getId());
+        }
+        if (programRepository.isWorkoutInProgress(userId)) {
+            throw new WorkoutInProgressException("User " + userId + " has a workout in progress");
+        }
+        programRepository.saveManualPosition(program.getId(), dayId, Instant.now());
+        return findActiveUserProgram(userId).orElseThrow();
     }
 
     /**
