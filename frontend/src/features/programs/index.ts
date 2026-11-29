@@ -10,6 +10,7 @@ export {
   fetchUserPrograms,
 } from './api/programs.api';
 export type {
+  ActiveProgram,
   Program,
   ProgramDay,
   ProgramDayRoutine,

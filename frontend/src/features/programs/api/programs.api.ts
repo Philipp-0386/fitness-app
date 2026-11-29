@@ -2,7 +2,7 @@ import 'server-only';
 
 import backendFetch from '@/shared/api/backend';
 import { toApiError } from '@/shared/api/errors/to-api-error';
-import { Program, ProgramDetail } from '../types/api.types';
+import { ActiveProgram, Program, ProgramDetail } from '../types/api.types';
 
 /**
  * Reads the programs owned by the current user.
@@ -65,10 +65,10 @@ export async function fetchPresetProgramByProgramId(id: string): Promise<Program
 }
 
 /**
- * Reads the active program of the current user including its days.
+ * Reads the active program of the current user including its days and its current day.
  * @returns Returns null if the user has no active program.
  */
-export async function fetchActiveProgram(): Promise<ProgramDetail | null> {
+export async function fetchActiveProgram(): Promise<ActiveProgram | null> {
   const response = await backendFetch('/backend/programs/active');
 
   if (response.status === 204) {

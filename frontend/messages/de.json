@@ -78,6 +78,19 @@
       "title": "Konto",
       "text": "Profil, Passwort und Abmelden",
       "signedInAs": "Angemeldet als {username}"
+    },
+    "today": {
+      "next": "Als Nächstes: {name}",
+      "startName": "{name} starten",
+      "saving": "Wird gespeichert...",
+      "restDayDone": "Ruhetag erledigt",
+      "somethingElse": "Etwas anderes trainieren",
+      "yourProgram": "Dein Programm",
+      "otherRoutines": "Andere Routinen",
+      "dayMeta": "Tag {number}, {count, plural, one {# Übung} other {# Übungen}}",
+      "skip": "{name} überspringen",
+      "workoutRunning": "Ein Workout läuft noch. Beende es zuerst.",
+      "programChanged": "Dein Programm wurde geändert. Versuche es erneut."
     }
   },
   "login": {
@@ -351,6 +364,7 @@
     "summary": "{active, select, yes {Aktives Programm} other {Nicht aktiv}}, {count, plural, one {# Tag} other {# Tage}}, wiederholt sich",
     "daysOf": "Tage von {name}",
     "restDay": "Ruhetag",
+    "today": "Heute",
     "noExercises": "Noch keine Übungen",
     "activate": "Aktivieren",
     "activating": "Wird aktiviert...",

@@ -13,9 +13,15 @@ type ProgramDayListProps = {
   program: ProgramDetail;
   /** What a training day shows below its routine name. */
   exercises: 'names' | 'count';
+  /** Marks this day as the one due today. */
+  currentDayId?: number;
 };
 
-export default function ProgramDayList({ program, exercises }: ProgramDayListProps) {
+export default function ProgramDayList({
+  program,
+  exercises,
+  currentDayId,
+}: ProgramDayListProps) {
   const pathname = usePathname();
   const t = useTranslations('programs');
   const tCommon = useTranslations('common');
@@ -31,12 +37,18 @@ export default function ProgramDayList({ program, exercises }: ProgramDayListPro
             {index + 1}
           </span>
         );
+        const todayMarker = day.id === currentDayId && (
+          <span className="shrink-0 text-meta font-semibold">{t('today')}</span>
+        );
 
         if (!day.routine) {
           return (
             <li key={day.id} className="flex min-h-14 items-center gap-3 px-4 py-2.5">
               {number}
-              <span className="font-semibold text-text-secondary">{t('restDay')}</span>
+              <span className="flex-1 font-semibold text-text-secondary">
+                {t('restDay')}
+              </span>
+              {todayMarker}
             </li>
           );
         }
@@ -62,6 +74,7 @@ export default function ProgramDayList({ program, exercises }: ProgramDayListPro
                       : tCommon('exerciseCount', { count: names.length })}
                 </span>
               </span>
+              {todayMarker}
               <ChevronRight
                 className="size-5 shrink-0 text-text-tertiary"
                 aria-hidden="true"
