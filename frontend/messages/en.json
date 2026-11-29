@@ -78,6 +78,19 @@
       "title": "Account",
       "text": "Profile, password and log out",
       "signedInAs": "Signed in as {username}"
+    },
+    "today": {
+      "next": "Next: {name}",
+      "startName": "Start {name}",
+      "saving": "Saving...",
+      "restDayDone": "Rest Day Done",
+      "somethingElse": "Do Something Else",
+      "yourProgram": "Your program",
+      "otherRoutines": "Other routines",
+      "dayMeta": "Day {number}, {count, plural, one {# exercise} other {# exercises}}",
+      "skip": "Skip {name}",
+      "workoutRunning": "A workout is running. Finish it first.",
+      "programChanged": "Your program has changed. Please try again."
     }
   },
   "login": {
@@ -351,6 +364,7 @@
     "summary": "{active, select, yes {Active program} other {Not active}}, {count, plural, one {# day} other {# days}}, repeats",
     "daysOf": "Days of {name}",
     "restDay": "Rest day",
+    "today": "Today",
     "noExercises": "No exercises yet",
     "activate": "Activate",
     "activating": "Activating...",

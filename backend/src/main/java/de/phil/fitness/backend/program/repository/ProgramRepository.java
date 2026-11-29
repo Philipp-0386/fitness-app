@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -127,4 +128,57 @@ public interface ProgramRepository extends JpaRepository<Program, Long> {
             AND pd.id = :id
     """)
     Optional<ProgramDay> getUserProgramDayById(@Param("userId") Long userId, @Param("id") Long id);
+
+    /**
+     * Returns the day of the newest workout started from a day of the program, in progress or completed.
+     * @param userId Id of the user owning the program.
+     * @param programId Id of the program.
+     * @return The day and the start of its workout, empty if no workout references a day of the program.
+     */
+    @Query(value = """
+        SELECT w.program_day_id AS "dayId", w.started_at AS "setAt"
+        FROM workout w
+            JOIN program_day pd ON pd.id = w.program_day_id
+        WHERE w.user_id = :userId AND pd.program_id = :programId
+        ORDER BY w.started_at DESC, w.id DESC
+        LIMIT 1
+    """, nativeQuery = true)
+    Optional<ProgramPosition> findNewestWorkoutPosition(@Param("userId") Long userId, @Param("programId") Long programId);
+
+    /**
+     * Returns the day the user last set by hand as the current day of the program.
+     * @param programId Id of the program.
+     * @return The day and the time it was set, empty if it was never set or the day was removed.
+     */
+    @Query(value = """
+        SELECT manual_day_id AS "dayId", manual_set_at AS "setAt"
+        FROM program_progress
+        WHERE program_id = :programId
+    """, nativeQuery = true)
+    Optional<ProgramPosition> findManualPosition(@Param("programId") Long programId);
+
+    /**
+     * Sets the day the program continues at, replacing an earlier manual position.
+     * @param programId Id of the program.
+     * @param dayId Id of a day of this program.
+     * @param setAt Server time of the change.
+     */
+    @Modifying
+    @Query(value = """
+        INSERT INTO program_progress (program_id, manual_day_id, manual_set_at)
+        VALUES (:programId, :dayId, :setAt)
+        ON CONFLICT (program_id) DO UPDATE
+            SET manual_day_id = EXCLUDED.manual_day_id, manual_set_at = EXCLUDED.manual_set_at
+    """, nativeQuery = true)
+    void saveManualPosition(@Param("programId") Long programId, @Param("dayId") Long dayId, @Param("setAt") Instant setAt);
+
+    /**
+     * Checks whether the user has a workout in progress.
+     * @param userId Id of the user.
+     * @return true if a workout of the user is in progress.
+     */
+    @Query(value = """
+        SELECT EXISTS (SELECT 1 FROM workout WHERE user_id = :userId AND status = 'IN_PROGRESS')
+    """, nativeQuery = true)
+    boolean isWorkoutInProgress(@Param("userId") Long userId);
 }

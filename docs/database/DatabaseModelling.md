@@ -13,7 +13,7 @@ Three aggregates. Each is written through its root, they reference each other by
 | Exercise  | `exercise`, `exercise_musclegroup`           | when the catalog or a custom exercise changes |
 | Routine   | `routine`, `routine_exercise`                | when the user edits a training day, rarely    |
 | Workout   | `workout`, `workout_exercise`, `workout_set` | during training, after every set              |
-| Program   | `program`, `program_day`                     | when the user plans, rarely                   |
+| Program   | `program`, `program_day`, `program_progress` | when the user plans, rarely                   |
 
 `routine_` is the plan for one day, `workout_` is what was done, a program orders routines into a sequence.
 
@@ -49,8 +49,8 @@ TODO: auto-generate targets from the user's own history (rep range preferences, 
 
 A `program` is an ordered sequence of `program_day` slots, each holding a routine or a rest day (`routine_id IS NULL`). `workout.program_day_id` records which slot a workout came from.
 
-- **Sequence, not calendar.** The next training is the slot after the one of the user's latest workout in this program, wrapping at the end. No workout in it yet: the first slot. Goal-State: Switching programs keeps the position, a program switched back to continues where it was. Missed days never break the plan.
-- **Rest days are shown, not enforced.** Training anyway starts the next training slot. How strict the UI is stays open.
+- **Sequence, not calendar.** The current slot is derived on every read from two facts, the newer one wins: the user's latest workout in this program (meaning "the slot after it", wrapping at the end) and the manual position in `program_progress` (meaning "that slot", set by "Rest Day Done" and "Skip"). Neither: the first slot. A workout started from a routine is linked to the slot it is due on, so starting outside Today still advances the program. Switching programs keeps the position. Missed days never break the plan.
+- **Rest days stay until the user acts.** No time based advancing: the rest slot stays current until the user starts a training or taps "Rest Day Done".
 - **Five programs per user, one active.** Activating one deactivates the previous one in the same transaction.
 - **Deleting a routine turns its slots into rest days,** so a PPLUL program losing Upper never schedules two leg days in a row. The UI warns which programs are affected and that logged workouts stay complete.
 - **Editor:** "make rest day" keeps the slot, "remove slot" deletes it and renumbers the rest (only on explicit request).
@@ -98,6 +98,7 @@ These live in no column, but fix what every logged set means. A later migration 
 - `uq_workout_active`: at most one `IN_PROGRESS` workout per user. The service checks first for a usable error, the index closes the race.
 - `uq_program_active`: at most one active program per user.
 - Composite ownership keys over `user_id`: `fk_workout_routine`, `fk_workout_program_day`, `fk_program_day_program`, `fk_program_day_routine`. A workout or a program slot can only reference rows of the same user. `program_day` carries its own `user_id` for that reason. Preset slots have `user_id IS NULL`, so the composite keys skip them; plain foreign keys on `program_id` and `routine_id` keep their integrity.
+- `fk_program_progress_day` references `program_day(program_id, id)` (`uq_program_day_program_id`), so the manual position always belongs to its own program and through it to the right user; `program_progress` needs no `user_id`. Removing the slot drops the row.
 - The four order constraints are `DEFERRABLE INITIALLY DEFERRED`. Postgres checks non-deferrable unique constraints row by row and Hibernate runs deletes last, so reordering would fail otherwise.
 - Plausibility checks on all value and target columns.
 

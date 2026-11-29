@@ -35,6 +35,19 @@ export type ProgramDetail = {
   days: ProgramDay[];
 };
 
+/** Mirrors the backend CurrentDayResponse record: ids of days in ProgramDetail.days. */
+export type CurrentDay = {
+  dayId: number;
+  followingDayId: number;
+  /** Only set when the current day is a rest day. */
+  nextTrainingDayId: number | null;
+};
+
+/** Mirrors the backend ActiveProgramResponse record. */
+export type ActiveProgram = ProgramDetail & {
+  currentDay: CurrentDay;
+};
+
 /** Mirrors the backend ProgramDayRequest record. routineId is null for a rest day. */
 export type ProgramDayPayload = {
   routineId: number | null;

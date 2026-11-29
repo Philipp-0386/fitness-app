@@ -3,9 +3,11 @@ package de.phil.fitness.backend.program.api;
 import de.phil.fitness.backend.auth.CurrentUser;
 import de.phil.fitness.backend.common.ErrorResponse;
 import de.phil.fitness.backend.program.dto.ActivateProgramRequest;
+import de.phil.fitness.backend.program.dto.ActiveProgramResponse;
 import de.phil.fitness.backend.program.dto.CreateProgramRequest;
 import de.phil.fitness.backend.program.dto.ProgramDetailResponse;
 import de.phil.fitness.backend.program.dto.ProgramResponse;
+import de.phil.fitness.backend.program.dto.SetCurrentDayRequest;
 import de.phil.fitness.backend.program.dto.UpdateProgramRequest;
 import de.phil.fitness.backend.program.service.ProgramService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -57,10 +59,15 @@ public class ProgramController {
     }
 
     @GetMapping("/active")
-    public ResponseEntity<ProgramDetailResponse> getActiveUserProgram() {
+    public ResponseEntity<ActiveProgramResponse> getActiveUserProgram() {
         return programService.findActiveUserProgram(currentUser.currentUserId())
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.noContent().build());
+    }
+
+    @PutMapping("/active/current-day")
+    public ActiveProgramResponse setCurrentDayOfActiveProgram(@Valid @RequestBody SetCurrentDayRequest request) {
+        return programService.setCurrentDayOfActiveProgram(currentUser.currentUserId(), request.dayId());
     }
 
     @PutMapping("/active")

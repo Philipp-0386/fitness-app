@@ -2,19 +2,27 @@ import Link from 'next/link';
 import { ChevronRight, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { ProgramDayList, type ProgramDetail } from '@/features/programs';
+import { ProgramDayList, type ActiveProgram } from '@/features/programs';
+import type { Routine } from '@/features/routines';
 import type { Workout } from '@/features/workouts/types/api.types';
 import ResumeCard from '@/features/workouts/ui/ResumeCard';
 import { useErrorMessage } from '@/shared/api/errors/use-error-message';
+import TodayCard from './TodayCard';
 
 type UserHomeProps = {
   username: string | null;
   /** null without an active program, an Error if it could not be loaded. */
-  program: ProgramDetail | null | Error;
+  program: ActiveProgram | null | Error;
   activeWorkout: Workout | null;
+  routines: Routine[];
 };
 
-export default function UserHome({ username, program, activeWorkout }: UserHomeProps) {
+export default function UserHome({
+  username,
+  program,
+  activeWorkout,
+  routines,
+}: UserHomeProps) {
   const t = useTranslations('userHome');
   const tNav = useTranslations('nav');
   const errorMessage = useErrorMessage();
@@ -54,7 +62,12 @@ export default function UserHome({ username, program, activeWorkout }: UserHomeP
         </Link>
       </header>
 
-      {activeWorkout && <ResumeCard workout={activeWorkout} />}
+      {activeWorkout ? (
+        <ResumeCard workout={activeWorkout} />
+      ) : (
+        program &&
+        !(program instanceof Error) && <TodayCard program={program} routines={routines} />
+      )}
 
       {program instanceof Error ? (
         <section role="alert" className="mt-8" aria-labelledby="program-title">
@@ -70,7 +83,11 @@ export default function UserHome({ username, program, activeWorkout }: UserHomeP
             <h2 id="program-title" className="mb-3 text-title">
               {program.name}
             </h2>
-            <ProgramDayList program={program} exercises="count" />
+            <ProgramDayList
+              program={program}
+              exercises="count"
+              currentDayId={program.currentDay.dayId}
+            />
           </section>
         )
       )}

@@ -4,7 +4,7 @@ import de.phil.fitness.backend.common.ApiException;
 import org.springframework.http.HttpStatus;
 
 /**
- * Thrown, when an update references a day by Id that does not belong to the updated program.
+ * Thrown, when a request references a day by Id that does not belong to the program or the user.
  */
 public class ProgramDayNotFoundException extends ApiException {
     public ProgramDayNotFoundException(String message) {
