@@ -192,30 +192,12 @@ class AuthTests {
                         .content("""
                                 {
                                   "username": "max12",
-                                  "email": "brand-new-address@fitness.local",
                                   "password": "Password1"
                                 }
                                 """))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.code").value("USERNAME_ALREADY_TAKEN"))
                 .andExpect(jsonPath("$.message").value("Username already taken!"));
-    }
-
-    @Test
-    @Transactional
-    @DisplayName("a registered email is refused")
-    void signUpWithRegisteredEmailIsRefused() throws Exception {
-        mockMvc.perform(post("/backend/auth/signup")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "username": "brand-new-name",
-                                  "email": "max@fitness.local",
-                                  "password": "Password1"
-                                }
-                                """))
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.code").value("EMAIL_ALREADY_EXISTS"));
     }
 
     @Test
@@ -227,27 +209,24 @@ class AuthTests {
                         .content("""
                                 {
                                   "username": "ab",
-                                  "email": "not-an-email",
                                   "password": "short"
                                 }
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("VALIDATION_FAILED"))
                 .andExpect(jsonPath("$.fieldErrors.username").exists())
-                .andExpect(jsonPath("$.fieldErrors.email").exists())
                 .andExpect(jsonPath("$.fieldErrors.password").exists());
     }
 
     @Test
     @Transactional
-    @DisplayName("sign-up succeeds with username, email and password only")
+    @DisplayName("sign-up succeeds with username and password only")
     void signUpWithRequiredFieldsSucceeds() throws Exception {
         mockMvc.perform(post("/backend/auth/signup")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
                                   "username": "new-user",
-                                  "email": "new-user@fitness.local",
                                   "password": "Password1"
                                 }
                                 """))

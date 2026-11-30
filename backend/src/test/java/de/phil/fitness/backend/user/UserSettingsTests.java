@@ -190,7 +190,6 @@ class UserSettingsTests {
                         .content("""
                                 {
                                   "username": "settings-user",
-                                  "email": "settings-user@fitness.local",
                                   "password": "Password1"
                                 }
                                 """))

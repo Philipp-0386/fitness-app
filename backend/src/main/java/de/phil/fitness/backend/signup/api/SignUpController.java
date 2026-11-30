@@ -43,7 +43,7 @@ public class SignUpController {
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @ApiResponse(responseCode = "403", description = "SIGNUP_DISABLED (app.signup.enabled is false)",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
-    @ApiResponse(responseCode = "409", description = "EMAIL_ALREADY_EXISTS or USERNAME_ALREADY_TAKEN",
+    @ApiResponse(responseCode = "409", description = "USERNAME_ALREADY_TAKEN",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @ApiResponse(responseCode = "500", description = "DEFAULT_ROLE_NOT_FOUND (missing seed data)",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))

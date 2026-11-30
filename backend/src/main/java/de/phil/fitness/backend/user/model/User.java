@@ -32,7 +32,7 @@ public class User {
     @Column(name = "PASSWORD_HASHED", nullable = false, unique = false, length = 128)
     private String passwordHashed;
 
-    @Column(name = "EMAIL", nullable = false, unique = true, length = 64)
+    @Column(name = "EMAIL", unique = true, length = 64)
     private String email;
 
     @ManyToOne

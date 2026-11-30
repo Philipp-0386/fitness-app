@@ -48,7 +48,9 @@ export default async function MePage() {
         </span>
         <div className="min-w-0">
           <p className="truncate text-[1.0625rem] font-semibold">{user.username}</p>
-          <p className="truncate text-meta text-text-tertiary">{user.email}</p>
+          {user.email && (
+            <p className="truncate text-meta text-text-tertiary">{user.email}</p>
+          )}
           <p className="text-meta text-text-tertiary">
             {t('memberSince', { date: memberSince })}
           </p>

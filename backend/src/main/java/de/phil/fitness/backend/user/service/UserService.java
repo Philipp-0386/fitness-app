@@ -60,14 +60,6 @@ public class UserService {
     }
 
     /**
-     * @param email email to check, must not be {@code null}
-     * @return {@code true} if a user with this email already exists, ignoring case
-     */
-    public boolean existsByEmail(String email) {
-        return userRepository.existsByEmailIgnoreCase(email);
-    }
-
-    /**
      * @param username username to check, must not be {@code null}
      * @return {@code true} if a user with this username already exists, ignoring case
      */
@@ -167,11 +159,12 @@ public class UserService {
         if(!req.username().equalsIgnoreCase(user.getUsername()) && userRepository.existsByUsernameIgnoreCase(req.username())) {
             throw new UsernameAlreadyTakenException("Username already taken!");
         }
-        if(!req.email().equalsIgnoreCase(user.getEmail()) && userRepository.existsByEmailIgnoreCase(req.email())) {
+        String email = req.email() == null || req.email().isBlank() ? null : req.email();
+        if(email != null && !email.equalsIgnoreCase(user.getEmail()) && userRepository.existsByEmailIgnoreCase(email)) {
             throw new EmailAlreadyExistsException("User with this email already registered!");
         }
         user.setUsername(req.username());
-        user.setEmail(req.email());
+        user.setEmail(email);
         log.info("User updated. userId={}", userId);
         return userMapper.toResponse(user);
     }

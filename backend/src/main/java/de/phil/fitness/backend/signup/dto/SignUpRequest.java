@@ -1,7 +1,6 @@
 package de.phil.fitness.backend.signup.dto;
 
 import de.phil.fitness.backend.user.model.Language;
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -13,7 +12,6 @@ import jakarta.validation.constraints.Size;
  */
 public record SignUpRequest (
     @NotBlank @Size(min=5, max=32) String username,
-    @NotBlank @Email @Size(max=64) String email,
     @NotBlank @Size(min=8, max=72) @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).*$") String password,
     Language language
 ) {}

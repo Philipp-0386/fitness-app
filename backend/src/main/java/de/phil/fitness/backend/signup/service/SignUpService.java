@@ -7,7 +7,6 @@ import de.phil.fitness.backend.signup.dto.SignUpRequest;
 import de.phil.fitness.backend.signup.dto.SignUpResponse;
 import de.phil.fitness.backend.signup.exception.SignUpDisabledException;
 import de.phil.fitness.backend.signup.mapper.SignUpMapper;
-import de.phil.fitness.backend.user.exception.EmailAlreadyExistsException;
 import de.phil.fitness.backend.user.exception.UsernameAlreadyTakenException;
 import de.phil.fitness.backend.user.model.User;
 import de.phil.fitness.backend.user.service.UserService;
@@ -41,10 +40,6 @@ public class SignUpService {
             throw new SignUpDisabledException("Currently not allowed");
         }
         log.debug("User creation initiated");
-        if(userService.existsByEmail(dto.email())) {
-            throw new EmailAlreadyExistsException(
-                    "User with this email already registered!");
-        }
         if(userService.existsByUsername(dto.username())) {
             throw new UsernameAlreadyTakenException(
                     "Username already taken!");

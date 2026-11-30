@@ -6,7 +6,7 @@ import java.time.Instant;
  * The authenticated user as returned to the client.
  *
  * @param username Login name
- * @param email Email address
+ * @param email Email address, {@code null} if none is stored
  * @param createdAt Time of sign-up
  */
 public record UserResponse(
