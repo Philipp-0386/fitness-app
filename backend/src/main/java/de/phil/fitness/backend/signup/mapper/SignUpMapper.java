@@ -23,7 +23,6 @@ public class SignUpMapper {
     public User mapRequestToUserEntity(SignUpRequest sur) {
         User user = new User();
         user.setUsername(sur.username());
-        user.setEmail(sur.email());
         return user;
     }
 
@@ -35,7 +34,6 @@ public class SignUpMapper {
     public SignUpResponse mapUserEntityToResponse(User user) {
         SignUpResponse res = new SignUpResponse();
         res.setUsername(user.getUsername());
-        res.setEmail(user.getEmail());
         return res;
     }
 }
