@@ -119,7 +119,7 @@
     "hideConfirmation": "Hide confirmation",
     "submit": "Create Account",
     "submitting": "Creating Account...",
-    "created": "User {username} with email {email} created successfully!",
+    "created": "User {username} created successfully!",
     "haveAccount": "Already have an account?",
     "logIn": "Log in",
     "check": {
@@ -435,9 +435,9 @@
     "updateAccount": {
       "title": "Edit Account",
       "username": "Username",
-      "email": "Email",
+      "email": "Email (optional)",
       "password": "Confirm with your password",
-      "required": "Please fill in all fields.",
+      "required": "Please fill in all required fields.",
       "submit": "Save Changes",
       "submitting": "Saving Changes...",
       "updated": "Account updated: {username}",

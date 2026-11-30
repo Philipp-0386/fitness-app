@@ -1,7 +1,7 @@
 /** Mirrors the backend UserResponse record. */
 export type User = {
   username: string;
-  email: string;
+  email: string | null;
   createdAt: string;
 };
 
@@ -11,7 +11,7 @@ export type DeleteUserPayload = {
 
 export type UpdateUserPayload = {
   username: string;
-  email: string;
+  email: string | null;
   currentPassword: string;
 };
 

@@ -553,9 +553,11 @@ export default async function PrivacyPolicy() {
         <p>
           Eine öffentliche Registrierung ist nicht möglich. Nutzerkonten werden
           ausschließlich von mir persönlich angelegt. Für das Nutzerkonto werden
-          Nutzername, E-Mail-Adresse, Passwort und die gewählte Sprache verarbeitet. Das
-          Passwort wird ausschließlich als kryptografischer Hash gespeichert, nie im
-          Klartext. Klarnamen sind nicht erforderlich.
+          Nutzername, Passwort und die gewählte Sprache verarbeitet. Eine E-Mail-Adresse
+          ist nicht erforderlich; Nutzer können freiwillig eine in den Kontoeinstellungen
+          hinterlegen und dort jederzeit wieder entfernen. Das Passwort wird
+          ausschließlich als kryptografischer Hash gespeichert, nie im Klartext. Klarnamen
+          sind nicht erforderlich.
         </p>
         <p>
           Im Rahmen der Nutzung speichere ich die Inhalte, die Nutzer selbst in der App
@@ -580,10 +582,10 @@ export default async function PrivacyPolicy() {
         <ul className={cardListClass}>
           <li>
             <strong>Verarbeitete Datenarten:</strong> Bestandsdaten (Nutzername,
-            E-Mail-Adresse, Passwort-Hash, gewählte Sprache); Inhaltsdaten (von Nutzern
-            angelegte Trainingsdaten); Meta-, Kommunikations- und Verfahrensdaten
-            (Zeitpunkte der Erstellung und Änderung); Protokolldaten (pseudonyme Nutzer-ID
-            in technischen Fehlerprotokollen).
+            Passwort-Hash, gewählte Sprache, freiwillig hinterlegte E-Mail-Adresse);
+            Inhaltsdaten (von Nutzern angelegte Trainingsdaten); Meta-, Kommunikations-
+            und Verfahrensdaten (Zeitpunkte der Erstellung und Änderung); Protokolldaten
+            (pseudonyme Nutzer-ID in technischen Fehlerprotokollen).
           </li>
           <li>
             <strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher, Nutzer
