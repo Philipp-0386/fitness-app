@@ -4,7 +4,7 @@ import { arrayMove } from '@dnd-kit/sortable';
 import { ChevronLeft, ChevronRight, Ellipsis, Plus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
 
 import type { Exercise, MuscleGroup } from '@/features/exercises';
@@ -31,6 +31,7 @@ import {
   type SetField,
   type SetRow,
 } from '../lib/set-rows';
+import { readStoredRows, storeRows } from '../lib/stored-rows';
 import { useFormatDaysAgo } from '../lib/format-days-ago';
 import { useSetRows } from '../lib/use-set-rows';
 import SetTable from './SetTable';
@@ -42,11 +43,17 @@ type ActiveWorkoutViewProps = {
   muscleGroups: MuscleGroup[];
 };
 
-export default function ActiveWorkoutView({
-  workout,
-  catalog,
-  muscleGroups,
-}: ActiveWorkoutViewProps) {
+//the rows not logged yet are kept in this browser's storage, which the server cannot read
+export default function ActiveWorkoutView(props: ActiveWorkoutViewProps) {
+  const inBrowser = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  return inBrowser ? <ActiveWorkout {...props} /> : null;
+}
+
+function ActiveWorkout({ workout, catalog, muscleGroups }: ActiveWorkoutViewProps) {
   const formatTarget = useFormatTarget();
   const formatDaysAgo = useFormatDaysAgo();
   const t = useTranslations('workouts');
@@ -60,9 +67,29 @@ export default function ActiveWorkoutView({
   const [reordering, setReordering] = useState(false);
   const [reorderError, setReorderError] = useState<string | null>(null);
   const router = useRouter();
-  const { rows, setRows, save, remove, settle } = useSetRows(workout.id, () =>
-    Object.fromEntries(workout.exercises.map((e) => [e.id, buildRows(e)])),
-  );
+  const { rows, setRows, save, remove, settle } = useSetRows(workout.id, () => {
+    const stored = readStoredRows(workout.id);
+    return Object.fromEntries(
+      workout.exercises.map((e) => {
+        const kept = stored?.[e.id];
+        if (!kept) return [e.id, buildRows(e)];
+        const onServer = new Set(e.sets.map((set) => set.clientId));
+        return [
+          e.id,
+          [
+            ...e.sets.map((set): SetRow => ({ ...set, status: 'saved' })),
+            ...kept
+              .filter((row) => !onServer.has(row.clientId))
+              .map((row) => ({ ...row, status: 'open' as const })),
+          ],
+        ];
+      }),
+    );
+  });
+
+  useEffect(() => {
+    storeRows(workout.id, rows);
+  }, [workout.id, rows]);
 
   const entry = exercises[current];
   const last = exercises.length - 1;
