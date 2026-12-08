@@ -1,15 +1,15 @@
-package de.phil.fitness.backend.tokenRefresh.service;
+package de.phil.fitness.backend.tokenrefresh.service;
 
 import java.time.Instant;
 
 import org.springframework.stereotype.Service;
 
-import de.phil.fitness.backend.auth.JwtService;
-import de.phil.fitness.backend.auth.RefreshTokenClaims;
 import de.phil.fitness.backend.auth.exception.InvalidRefreshTokenException;
-import de.phil.fitness.backend.auth.repository.RevokedSessionRepository;
-import de.phil.fitness.backend.tokenRefresh.dto.AccessRefreshRequest;
-import de.phil.fitness.backend.tokenRefresh.dto.AccessRefreshResponse;
+import de.phil.fitness.backend.auth.session.RevokedSessionRepository;
+import de.phil.fitness.backend.auth.token.JwtService;
+import de.phil.fitness.backend.auth.token.RefreshTokenClaims;
+import de.phil.fitness.backend.tokenrefresh.dto.AccessRefreshRequest;
+import de.phil.fitness.backend.tokenrefresh.dto.AccessRefreshResponse;
 import de.phil.fitness.backend.user.model.User;
 import de.phil.fitness.backend.user.service.UserService;
 

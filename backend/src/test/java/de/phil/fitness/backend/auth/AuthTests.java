@@ -26,6 +26,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.jayway.jsonpath.JsonPath;
 
 import de.phil.fitness.backend.TestDatabase;
+import de.phil.fitness.backend.auth.token.AccessTokenTypeValidator;
+import de.phil.fitness.backend.auth.token.JwtProperties;
+import de.phil.fitness.backend.auth.token.JwtService;
 import de.phil.fitness.backend.user.repository.UserRepository;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;

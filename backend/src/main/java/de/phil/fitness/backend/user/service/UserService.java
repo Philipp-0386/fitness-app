@@ -5,7 +5,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.Optional;
 import java.util.UUID;
 
-import de.phil.fitness.backend.auth.JwtService;
+import de.phil.fitness.backend.auth.token.JwtService;
 
 import de.phil.fitness.backend.user.dto.*;
 import de.phil.fitness.backend.user.model.Language;

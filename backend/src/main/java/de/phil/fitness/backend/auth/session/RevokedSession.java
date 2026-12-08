@@ -1,4 +1,4 @@
-package de.phil.fitness.backend.auth.model;
+package de.phil.fitness.backend.auth.session;
 
 import java.time.Instant;
 import java.util.UUID;

@@ -21,10 +21,10 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import javax.crypto.spec.SecretKeySpec;
 
-import de.phil.fitness.backend.auth.AccessTokenTypeValidator;
-import de.phil.fitness.backend.auth.JwtProperties;
-import de.phil.fitness.backend.auth.RestAccessDeniedHandler;
-import de.phil.fitness.backend.auth.RestAuthenticationEntryPoint;
+import de.phil.fitness.backend.auth.token.AccessTokenTypeValidator;
+import de.phil.fitness.backend.auth.token.JwtProperties;
+import de.phil.fitness.backend.auth.web.RestAccessDeniedHandler;
+import de.phil.fitness.backend.auth.web.RestAuthenticationEntryPoint;
 
 @Configuration
 public class SecurityConfig {

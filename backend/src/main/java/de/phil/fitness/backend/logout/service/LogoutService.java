@@ -6,12 +6,12 @@ import java.time.Instant;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import de.phil.fitness.backend.auth.JwtProperties;
-import de.phil.fitness.backend.auth.JwtService;
-import de.phil.fitness.backend.auth.RefreshTokenClaims;
 import de.phil.fitness.backend.auth.exception.InvalidRefreshTokenException;
-import de.phil.fitness.backend.auth.model.RevokedSession;
-import de.phil.fitness.backend.auth.repository.RevokedSessionRepository;
+import de.phil.fitness.backend.auth.session.RevokedSession;
+import de.phil.fitness.backend.auth.session.RevokedSessionRepository;
+import de.phil.fitness.backend.auth.token.JwtProperties;
+import de.phil.fitness.backend.auth.token.JwtService;
+import de.phil.fitness.backend.auth.token.RefreshTokenClaims;
 import de.phil.fitness.backend.logout.dto.LogoutRequest;
 import de.phil.fitness.backend.user.service.UserService;
 import lombok.extern.slf4j.Slf4j;

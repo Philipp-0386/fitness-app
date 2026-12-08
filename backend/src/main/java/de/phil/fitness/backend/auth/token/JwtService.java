@@ -1,4 +1,4 @@
-package de.phil.fitness.backend.auth;
+package de.phil.fitness.backend.auth.token;
 
 import java.time.Duration;
 import java.time.Instant;

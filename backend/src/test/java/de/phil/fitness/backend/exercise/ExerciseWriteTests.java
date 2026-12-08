@@ -2,7 +2,7 @@ package de.phil.fitness.backend.exercise;
 
 import com.jayway.jsonpath.JsonPath;
 import de.phil.fitness.backend.TestDatabase;
-import de.phil.fitness.backend.auth.JwtService;
+import de.phil.fitness.backend.auth.token.JwtService;
 import de.phil.fitness.backend.exercise.model.Exercise;
 import de.phil.fitness.backend.exercise.model.MuscleGroup;
 import de.phil.fitness.backend.exercise.repository.ExerciseRepository;
