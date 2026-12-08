@@ -66,7 +66,7 @@ flowchart TD
     subgraph account["Account slices"]
         login --> user
         signup --> user
-        tokenRefresh --> user
+        tokenrefresh --> user
     end
 
     subgraph infrastructure["Infrastructure"]
@@ -78,7 +78,7 @@ flowchart TD
     domain --> common
     account --> common
     login --> auth
-    tokenRefresh --> auth
+    tokenrefresh --> auth
     user --> auth
 ```
 

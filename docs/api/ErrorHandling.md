@@ -84,7 +84,7 @@ no handler of its own. The exception message is written to the log only, never s
 **Inside the security filter chain**: the request never reaches a controller, so the advice is
 never consulted. Spring's defaults answer with an **empty body**. Two components fix that, both
 writing through
-[SecurityErrorWriter](../../backend/src/main/java/de/phil/fitness/backend/auth/SecurityErrorWriter.java):
+[SecurityErrorWriter](../../backend/src/main/java/de/phil/fitness/backend/auth/web/SecurityErrorWriter.java):
 
 - `RestAuthenticationEntryPoint` -> 401 `UNAUTHENTICATED`
 - `RestAccessDeniedHandler` -> 403 `ACCESS_DENIED`
