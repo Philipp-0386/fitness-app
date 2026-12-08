@@ -1,4 +1,4 @@
-package de.phil.fitness.backend.auth;
+package de.phil.fitness.backend.auth.web;
 
 import java.io.IOException;
 

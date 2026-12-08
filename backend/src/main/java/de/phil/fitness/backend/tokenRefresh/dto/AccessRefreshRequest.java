@@ -1,4 +1,4 @@
-package de.phil.fitness.backend.tokenRefresh.dto;
+package de.phil.fitness.backend.tokenrefresh.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

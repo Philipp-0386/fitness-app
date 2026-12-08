@@ -1,4 +1,4 @@
-package de.phil.fitness.backend.auth;
+package de.phil.fitness.backend.auth.token;
 
 import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.OAuth2TokenValidator;

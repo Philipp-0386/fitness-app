@@ -5,7 +5,7 @@ import de.phil.fitness.backend.login.dto.LoginResponse;
 import de.phil.fitness.backend.login.exception.TooManyLoginAttemptsException;
 import de.phil.fitness.backend.user.model.User;
 import de.phil.fitness.backend.user.service.UserService;
-import de.phil.fitness.backend.auth.JwtService;
+import de.phil.fitness.backend.auth.token.JwtService;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.springframework.security.authentication.BadCredentialsException;

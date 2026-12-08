@@ -2,7 +2,7 @@ package de.phil.fitness.backend.workout;
 
 import com.jayway.jsonpath.JsonPath;
 import de.phil.fitness.backend.TestDatabase;
-import de.phil.fitness.backend.auth.JwtService;
+import de.phil.fitness.backend.auth.token.JwtService;
 import de.phil.fitness.backend.user.repository.UserRepository;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;

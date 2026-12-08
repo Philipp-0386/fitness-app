@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.jayway.jsonpath.JsonPath;
 
 import de.phil.fitness.backend.TestDatabase;
-import de.phil.fitness.backend.auth.JwtService;
+import de.phil.fitness.backend.auth.token.JwtService;
 import de.phil.fitness.backend.exercise.model.Exercise;
 import de.phil.fitness.backend.exercise.repository.ExerciseRepository;
 import de.phil.fitness.backend.routine.model.Routine;

@@ -1,4 +1,4 @@
-package de.phil.fitness.backend.tokenRefresh.api;
+package de.phil.fitness.backend.tokenrefresh.api;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -6,9 +6,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.phil.fitness.backend.common.ErrorResponse;
-import de.phil.fitness.backend.tokenRefresh.dto.AccessRefreshRequest;
-import de.phil.fitness.backend.tokenRefresh.dto.AccessRefreshResponse;
-import de.phil.fitness.backend.tokenRefresh.service.TokenRefreshService;
+import de.phil.fitness.backend.tokenrefresh.dto.AccessRefreshRequest;
+import de.phil.fitness.backend.tokenrefresh.dto.AccessRefreshResponse;
+import de.phil.fitness.backend.tokenrefresh.service.TokenRefreshService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
