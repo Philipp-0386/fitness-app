@@ -186,7 +186,7 @@ public class UserService {
         user.setTokensValidAfter(Instant.now().truncatedTo(ChronoUnit.SECONDS));
         log.info("Password updated, other sessions ended. userId={}", userId);
         return new TokenPairResponse(
-                jwtService.generateAccessToken(userId.toString()),
+                jwtService.generateAccessToken(userId.toString(), user.getRole().getName()),
                 jwtService.generateRefreshToken(userId.toString(), UUID.randomUUID()));
     }
 
@@ -200,7 +200,7 @@ public class UserService {
         user.setTokensValidAfter(Instant.now().truncatedTo(ChronoUnit.SECONDS));
         log.info("Other sessions ended. userId={}", userId);
         return new TokenPairResponse(
-                jwtService.generateAccessToken(userId.toString()),
+                jwtService.generateAccessToken(userId.toString(), user.getRole().getName()),
                 jwtService.generateRefreshToken(userId.toString(), UUID.randomUUID()));
     }
 

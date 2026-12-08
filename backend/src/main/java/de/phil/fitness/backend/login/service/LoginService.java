@@ -54,7 +54,7 @@ public class LoginService {
 
         failedAttempts.invalidate(username);
 
-        String accessToken = jwtService.generateAccessToken(user.get().getId().toString());
+        String accessToken = jwtService.generateAccessToken(user.get().getId().toString(), user.get().getRole().getName());
         String refreshToken = jwtService.generateRefreshToken(user.get().getId().toString(), UUID.randomUUID());
 
         return new LoginResponse(accessToken, refreshToken);

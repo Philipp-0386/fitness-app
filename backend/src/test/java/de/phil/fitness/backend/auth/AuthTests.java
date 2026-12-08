@@ -63,7 +63,7 @@ class AuthTests {
 
     private String accessTokenFor(String username) {
         Long id = userRepository.findByUsernameIgnoreCase(username).orElseThrow().getId();
-        return jwtService.generateAccessToken(id.toString());
+        return jwtService.generateAccessToken(id.toString(), "USER");
     }
 
     // -----------------------------------------------------------------------

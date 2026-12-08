@@ -60,7 +60,7 @@ class UserSettingsTests {
     }
 
     private String tokenFor(String username) {
-        return "Bearer " + jwtService.generateAccessToken(userId(username).toString());
+        return "Bearer " + jwtService.generateAccessToken(userId(username).toString(), "USER");
     }
 
     private void flushAndClear() {
