@@ -72,7 +72,7 @@ export default async function PrivacyPolicy() {
           keine Einnahmen.
         </p>
         <p>Die verwendeten Begriffe sind nicht geschlechtsspezifisch.</p>
-        <p>Stand: 25. November 2026</p>
+        <p>Stand: 7. Dezember 2026</p>
 
         <h2>Inhaltsübersicht</h2>
         <ul className={cardListClass}>
@@ -175,6 +175,12 @@ export default async function PrivacyPolicy() {
           Datenschutzerklärung mit.
         </p>
         <ul className={listClass}>
+          <li>
+            <strong>Einwilligung (Art. 6 Abs. 1 S. 1 lit. a) DSGVO):</strong> Die
+            betroffene Person hat ihre Einwilligung in die Verarbeitung der sie
+            betreffenden personenbezogenen Daten für einen oder mehrere bestimmte Zwecke
+            gegeben.
+          </li>
           <li>
             <strong>
               Vertragserfüllung und vorvertragliche Anfragen (Art. 6 Abs. 1 S. 1 lit. b)
@@ -553,9 +559,13 @@ export default async function PrivacyPolicy() {
         <p>
           Eine öffentliche Registrierung ist nicht möglich. Nutzerkonten werden
           ausschließlich von mir persönlich angelegt. Für das Nutzerkonto werden
-          Nutzername, E-Mail-Adresse, Passwort und die gewählte Sprache verarbeitet. Das
-          Passwort wird ausschließlich als kryptografischer Hash gespeichert, nie im
-          Klartext. Klarnamen sind nicht erforderlich.
+          Nutzername, Passwort und die gewählte Sprache verarbeitet. Eine E-Mail-Adresse
+          ist nicht erforderlich; Nutzer können freiwillig eine in den Kontoeinstellungen
+          hinterlegen und dort jederzeit wieder entfernen. Sie dient ausschließlich dazu,
+          ein Konto bei einer Anfrage (z. B. nach vergessenem Passwort) eindeutig dem
+          Nutzer zuzuordnen und den Zugang wiederherzustellen. Das Passwort wird
+          ausschließlich als kryptografischer Hash gespeichert, nie im Klartext. Klarnamen
+          sind nicht erforderlich.
         </p>
         <p>
           Im Rahmen der Nutzung speichere ich die Inhalte, die Nutzer selbst in der App
@@ -580,10 +590,10 @@ export default async function PrivacyPolicy() {
         <ul className={cardListClass}>
           <li>
             <strong>Verarbeitete Datenarten:</strong> Bestandsdaten (Nutzername,
-            E-Mail-Adresse, Passwort-Hash, gewählte Sprache); Inhaltsdaten (von Nutzern
-            angelegte Trainingsdaten); Meta-, Kommunikations- und Verfahrensdaten
-            (Zeitpunkte der Erstellung und Änderung); Protokolldaten (pseudonyme Nutzer-ID
-            in technischen Fehlerprotokollen).
+            Passwort-Hash, gewählte Sprache, freiwillig hinterlegte E-Mail-Adresse);
+            Inhaltsdaten (von Nutzern angelegte Trainingsdaten); Meta-, Kommunikations-
+            und Verfahrensdaten (Zeitpunkte der Erstellung und Änderung); Protokolldaten
+            (pseudonyme Nutzer-ID in technischen Fehlerprotokollen).
           </li>
           <li>
             <strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher, Nutzer
@@ -593,7 +603,8 @@ export default async function PrivacyPolicy() {
             <strong>Zwecke der Verarbeitung und berechtigte Interessen:</strong>{' '}
             Erbringung vertraglicher Leistungen und Erfüllung vertraglicher Pflichten;
             Sicherheitsmaßnahmen; Organisations- und Verwaltungsverfahren; Bereitstellung
-            meines Onlineangebotes und Nutzerfreundlichkeit.
+            meines Onlineangebotes und Nutzerfreundlichkeit; Zuordnung und
+            Wiederherstellung von Nutzerkonten (freiwillig hinterlegte E-Mail-Adresse).
           </li>
           <li>
             <strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im
@@ -603,7 +614,9 @@ export default async function PrivacyPolicy() {
           <li>
             <strong>Rechtsgrundlagen:</strong> Vertragserfüllung und vorvertragliche
             Anfragen (Art. 6 Abs. 1 S. 1 lit. b) DSGVO); Berechtigte Interessen (Art. 6
-            Abs. 1 S. 1 lit. f) DSGVO).
+            Abs. 1 S. 1 lit. f) DSGVO); Einwilligung (Art. 6 Abs. 1 S. 1 lit. a) DSGVO)
+            für die freiwillig hinterlegte E-Mail-Adresse, widerrufbar durch Entfernen der
+            Adresse in den Kontoeinstellungen.
           </li>
         </ul>
         <p>

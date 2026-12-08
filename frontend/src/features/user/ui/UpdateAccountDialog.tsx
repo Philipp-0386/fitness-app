@@ -19,13 +19,13 @@ import { Sheet } from '@/shared/ui/sheet';
 
 type Props = {
   username: string;
-  email: string;
+  email: string | null;
 };
 
 export default function UpdateAccountDialog({ username, email }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [newUsername, setNewUsername] = useState(username);
-  const [newEmail, setNewEmail] = useState(email);
+  const [newEmail, setNewEmail] = useState(email ?? '');
   const [password, setPassword] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -36,7 +36,7 @@ export default function UpdateAccountDialog({ username, email }: Props) {
   const fieldErrorMessage = useFieldErrorMessage();
 
   function open() {
-    setNewEmail(email);
+    setNewEmail(email ?? '');
     setNewUsername(username);
     dialogRef.current?.showModal();
   }
@@ -61,7 +61,7 @@ export default function UpdateAccountDialog({ username, email }: Props) {
     if (isSaving) return;
     setError(null);
 
-    if (!newUsername || !newEmail || !password) {
+    if (!newUsername || !password) {
       setError(t('required'));
       return;
     }
@@ -70,7 +70,7 @@ export default function UpdateAccountDialog({ username, email }: Props) {
     try {
       const user = await updateMe({
         username: newUsername,
-        email: newEmail,
+        email: newEmail.trim() || null,
         currentPassword: password,
       });
       close();
@@ -143,7 +143,11 @@ export default function UpdateAccountDialog({ username, email }: Props) {
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               autoComplete="email"
+              aria-describedby="update-email-hint"
             />
+            <p id="update-email-hint" className="mt-1.5 text-meta text-text-tertiary">
+              {t('emailHint')}
+            </p>
           </div>
           <div className="mb-4">
             <Label className="mb-1.5" htmlFor="update-password">

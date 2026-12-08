@@ -10,5 +10,4 @@ import lombok.Setter;
 @Setter
 public class SignUpResponse {
     private String username;
-    private String email;
 }

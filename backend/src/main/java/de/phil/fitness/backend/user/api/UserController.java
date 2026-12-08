@@ -62,7 +62,8 @@ public class UserController {
 
     @PutMapping
     @Operation(summary = "Update username and email", description = "Replaces both values, confirmed by the current "
-            + "password. Resubmitting the own username or email is not a conflict. Existing tokens stay valid.")
+            + "password. Email is optional, null or blank removes it. Resubmitting the own username or email is not "
+            + "a conflict. Existing tokens stay valid.")
     @ApiResponse(responseCode = "200", description = "The updated user")
     @ApiResponse(responseCode = "400", description = "INVALID_JSON or VALIDATION_FAILED",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))

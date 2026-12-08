@@ -12,11 +12,6 @@ export function evaluateApiError(error: ApiError) {
         generalError: 'usernameTaken',
         fieldErrors: error.fieldErrors ?? {},
       } as const;
-    case 'EMAIL_ALREADY_EXISTS':
-      return {
-        generalError: 'emailTaken',
-        fieldErrors: error.fieldErrors ?? {},
-      } as const;
     default:
       return { generalError: null, fieldErrors: error.fieldErrors ?? {} } as const;
   }

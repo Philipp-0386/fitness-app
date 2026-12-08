@@ -27,7 +27,6 @@ type Touched = Partial<Record<keyof SignUpFormValues, boolean>>;
 export default function UserForm() {
   const [form, setForm] = useState<SignUpFormValues>({
     username: '',
-    email: '',
     password: '',
     confirmPassword: '',
   });
@@ -74,11 +73,6 @@ export default function UserForm() {
       case 'username':
         if (!value.trim()) return t('check.usernameRequired');
         if (value.length < 5 || value.length > 32) return t('check.usernameLength');
-        return undefined;
-      case 'email':
-        if (!value.trim()) return t('check.emailRequired');
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(value)) return t('check.emailInvalid');
         return undefined;
       case 'password':
         if (!value.trim()) return t('check.passwordRequired');
@@ -132,7 +126,6 @@ export default function UserForm() {
 
     const allTouched: Touched = {
       username: true,
-      email: true,
       password: true,
       confirmPassword: true,
     };
@@ -153,7 +146,7 @@ export default function UserForm() {
       setFieldErrors({});
       setGeneralErrors(null);
 
-      toast.success(t('created', { username: result.username, email: result.email }));
+      toast.success(t('created', { username: result.username }));
 
       setTimeout(() => {
         router.push('/');
@@ -209,33 +202,6 @@ export default function UserForm() {
           >
             <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
             {fieldErrors.username}
-          </p>
-        )}
-      </div>
-      <div className="mb-4">
-        <Label className="mb-1.5" htmlFor="email">
-          {t('email')}
-        </Label>
-        <Input
-          type="email"
-          name="email"
-          id="email"
-          value={form.email}
-          onChange={handleChange}
-          onBlur={handleBlur}
-          autoComplete="email"
-          aria-invalid={!!(touched.email && fieldErrors.email)}
-          aria-describedby={
-            touched.email && fieldErrors.email ? 'email-error' : undefined
-          }
-        />
-        {touched.email && fieldErrors.email && (
-          <p
-            id="email-error"
-            className="mt-1 flex items-center gap-1.5 text-meta text-danger"
-          >
-            <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
-            {fieldErrors.email}
           </p>
         )}
       </div>
