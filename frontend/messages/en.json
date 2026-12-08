@@ -436,6 +436,7 @@
       "title": "Edit Account",
       "username": "Username",
       "email": "Email (optional)",
+      "emailHint": "Only used to identify your account and restore access, e.g. if you forget your password.",
       "password": "Confirm with your password",
       "required": "Please fill in all required fields.",
       "submit": "Save Changes",

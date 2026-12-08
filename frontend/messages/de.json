@@ -436,6 +436,7 @@
       "title": "Konto bearbeiten",
       "username": "Benutzername",
       "email": "E-Mail (optional)",
+      "emailHint": "Nur zur Zuordnung deines Kontos und zur Wiederherstellung des Zugangs, z. B. bei vergessenem Passwort.",
       "password": "Mit deinem Passwort bestätigen",
       "required": "Bitte fülle alle Pflichtfelder aus.",
       "submit": "Änderungen speichern",

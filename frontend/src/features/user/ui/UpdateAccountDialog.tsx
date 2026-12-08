@@ -143,7 +143,11 @@ export default function UpdateAccountDialog({ username, email }: Props) {
               value={newEmail}
               onChange={(e) => setNewEmail(e.target.value)}
               autoComplete="email"
+              aria-describedby="update-email-hint"
             />
+            <p id="update-email-hint" className="mt-1.5 text-meta text-text-tertiary">
+              {t('emailHint')}
+            </p>
           </div>
           <div className="mb-4">
             <Label className="mb-1.5" htmlFor="update-password">
