@@ -4,19 +4,24 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import de.phil.fitness.backend.invite.dto.InviteCreateRequest;
 import de.phil.fitness.backend.invite.dto.InviteResponse;
+import de.phil.fitness.backend.invite.exception.InviteCodeInvalidException;
 import de.phil.fitness.backend.invite.mapper.InviteMapper;
 import de.phil.fitness.backend.invite.model.InviteCode;
+import de.phil.fitness.backend.invite.model.InviteCodeUse;
 import de.phil.fitness.backend.invite.repository.InviteCodeRepository;
+import de.phil.fitness.backend.invite.repository.InviteCodeUseRepository;
+import de.phil.fitness.backend.user.model.User;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Creates and lists invites for the admin.
+ * Creates and lists invites for the admin and claims them during sign-up.
  */
 @Service
 @Transactional
@@ -28,10 +33,13 @@ public class InviteService {
 
     private final SecureRandom random = new SecureRandom();
     private final InviteCodeRepository inviteCodeRepository;
+    private final InviteCodeUseRepository inviteCodeUseRepository;
     private final InviteMapper inviteMapper;
 
-    public InviteService(InviteCodeRepository inviteCodeRepository, InviteMapper inviteMapper) {
+    public InviteService(InviteCodeRepository inviteCodeRepository, InviteCodeUseRepository inviteCodeUseRepository,
+            InviteMapper inviteMapper) {
         this.inviteCodeRepository = inviteCodeRepository;
+        this.inviteCodeUseRepository = inviteCodeUseRepository;
         this.inviteMapper = inviteMapper;
     }
 
@@ -55,6 +63,27 @@ public class InviteService {
 
         log.info("Invite created. inviteId={}", saved.getId());
         return inviteMapper.toResponse(saved, now);
+    }
+
+    /**
+     * Locks the invite row, so two sign-ups cannot both take the last slot.
+     * @throws InviteCodeInvalidException if the code is unknown, used up or expired
+     */
+    public InviteCode claim(String rawCode) {
+        String code = rawCode.trim().toUpperCase(Locale.ROOT).replace("-", "").replace(" ", "");
+        InviteCode invite = inviteCodeRepository.findWithLockByCode(code)
+                .orElseThrow(() -> new InviteCodeInvalidException("Invite code invalid: unknown code"));
+        if (invite.getUses().size() >= invite.getMaxUses()) {
+            throw new InviteCodeInvalidException("Invite code invalid: used up. inviteId=" + invite.getId());
+        }
+        if (!Instant.now().isBefore(invite.getExpiresAt())) {
+            throw new InviteCodeInvalidException("Invite code invalid: expired. inviteId=" + invite.getId());
+        }
+        return invite;
+    }
+
+    public void recordUse(InviteCode invite, User user) {
+        inviteCodeUseRepository.save(new InviteCodeUse(invite, user, Instant.now()));
     }
 
     @Transactional(readOnly = true)

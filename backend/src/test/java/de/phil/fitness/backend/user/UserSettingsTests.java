@@ -190,7 +190,8 @@ class UserSettingsTests {
                         .content("""
                                 {
                                   "username": "settings-user",
-                                  "password": "Password1"
+                                  "password": "Password1",
+                                  "inviteCode": "DEVINVITE"
                                 }
                                 """))
                 .andExpect(status().isOk());

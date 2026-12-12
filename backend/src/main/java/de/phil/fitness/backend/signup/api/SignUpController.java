@@ -39,7 +39,7 @@ public class SignUpController {
     @PostMapping("/signup")
     @Operation(summary = "Create an account", description = "Does not log the user in.")
     @ApiResponse(responseCode = "200", description = "Account created")
-    @ApiResponse(responseCode = "400", description = "INVALID_JSON or VALIDATION_FAILED",
+    @ApiResponse(responseCode = "400", description = "INVALID_JSON, VALIDATION_FAILED or INVITE_CODE_INVALID (unknown, used up or expired)",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     @ApiResponse(responseCode = "403", description = "SIGNUP_DISABLED (app.signup.enabled is false)",
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))

@@ -195,7 +195,8 @@ class AuthTests {
                         .content("""
                                 {
                                   "username": "max12",
-                                  "password": "Password1"
+                                  "password": "Password1",
+                                  "inviteCode": "DEVINVITE"
                                 }
                                 """))
                 .andExpect(status().isConflict())
@@ -230,7 +231,8 @@ class AuthTests {
                         .content("""
                                 {
                                   "username": "new-user",
-                                  "password": "Password1"
+                                  "password": "Password1",
+                                  "inviteCode": "DEVINVITE"
                                 }
                                 """))
                 .andExpect(status().isOk())
