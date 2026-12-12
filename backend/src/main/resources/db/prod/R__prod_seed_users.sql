@@ -3,8 +3,9 @@
 
 -- userdata
 UPDATE userdata SET username = 'luca1' WHERE username = 'luca';
+UPDATE userdata SET username = 'tester', role_id = 1 WHERE username = 'admin';
 INSERT INTO userdata (username, email, password_hashed, role_id)
-VALUES ('admin', 'admin@fitness.local', '${seed_admin_password_hash}', 0)
+VALUES ('tester', 'admin@fitness.local', '${seed_admin_password_hash}', 1)
 ON CONFLICT (username) DO NOTHING;
 INSERT INTO userdata (username, email, password_hashed, role_id)
 VALUES ('luca1', 'luca@fitness.local', '${seed_user_password_hash}', 1)
@@ -12,7 +13,7 @@ ON CONFLICT (username) DO NOTHING;
 
 -- user_settings (defaults)
 INSERT INTO user_settings (user_id)
-SELECT id FROM userdata WHERE username IN ('admin', 'luca1')
+SELECT id FROM userdata WHERE username IN ('tester', 'luca1')
 ON CONFLICT (user_id) DO NOTHING;
 
 -- custom exercises

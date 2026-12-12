@@ -11,7 +11,9 @@ Stack: Spring Boot 4, Spring Security + OAuth2 Resource Server (verification), j
 
 1. `POST /backend/auth/login` checks credentials (BCrypt) and returns two signed JWTs (HS512):
    access token (15 min, `type=access`) and refresh token (21 days, `type=refresh`). `sub` is the user id.
-   The refresh token also carries `sid`, a session id created at login.
+   The refresh token also carries `sid`, a session id created at login. The access token also carries
+   `role` (`USER` or `ADMIN`), read from the database at login and refresh, so a role change applies
+   within one access token lifetime. `/backend/admin/**` requires `ADMIN`.
 2. Every other request carries `Authorization: Bearer <accessToken>`. The resource server checks
    signature, expiry and `type=access`. No session, no DB lookup at all.
 3. `POST /backend/auth/refresh` takes `{ refreshToken }`, verifies it with jjwt (signature, expiry,

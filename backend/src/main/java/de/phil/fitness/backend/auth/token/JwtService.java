@@ -22,6 +22,7 @@ public class JwtService {
     public static final String TOKEN_TYPE_CLAIM = "type";
     public static final String TOKEN_TYPE_ACCESS = "access";
     public static final String TOKEN_TYPE_REFRESH = "refresh";
+    public static final String ROLE_CLAIM = "role";
 
     /** Claim of a refresh token naming its session, the unit a logout revokes. */
     public static final String SESSION_ID_CLAIM = "sid";
@@ -34,7 +35,7 @@ public class JwtService {
         this.key = Keys.hmacShaKeyFor(jwtProperties.secret().getBytes());
     }
 
-    public String generateAccessToken(String userId) {
+    public String generateAccessToken(String userId, String role) {
         Instant now = Instant.now();
         Instant expiry = now.plus(Duration.ofMinutes(jwtProperties.accessTokenExpirationMinutes()));
 
@@ -43,6 +44,7 @@ public class JwtService {
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(expiry))
                 .claim(TOKEN_TYPE_CLAIM, TOKEN_TYPE_ACCESS)
+                .claim(ROLE_CLAIM, role)
                 .signWith(key)
                 .compact();
     }

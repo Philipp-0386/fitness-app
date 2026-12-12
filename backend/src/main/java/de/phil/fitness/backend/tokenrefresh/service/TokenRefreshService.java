@@ -51,7 +51,7 @@ public class TokenRefreshService {
 
         String userId = user.getId().toString();
         return new AccessRefreshResponse(
-                jwtService.generateAccessToken(userId),
+                jwtService.generateAccessToken(userId, user.getRole().getName()),
                 jwtService.generateRefreshToken(userId, claims.sessionId()));
     }
 }

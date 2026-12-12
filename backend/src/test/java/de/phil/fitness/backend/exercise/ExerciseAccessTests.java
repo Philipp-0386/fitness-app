@@ -53,7 +53,7 @@ class ExerciseAccessTests {
 
     private String tokenFor(String username) {
         Long id = userRepository.findByUsernameIgnoreCase(username).orElseThrow().getId();
-        return jwtService.generateAccessToken(id.toString());
+        return jwtService.generateAccessToken(id.toString(), "USER");
     }
 
     /** Ids of the exercises the given user can see, taken from the list endpoint itself. */

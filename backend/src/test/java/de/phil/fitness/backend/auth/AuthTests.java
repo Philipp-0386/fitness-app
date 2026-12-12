@@ -63,7 +63,7 @@ class AuthTests {
 
     private String accessTokenFor(String username) {
         Long id = userRepository.findByUsernameIgnoreCase(username).orElseThrow().getId();
-        return jwtService.generateAccessToken(id.toString());
+        return jwtService.generateAccessToken(id.toString(), "USER");
     }
 
     // -----------------------------------------------------------------------
@@ -195,7 +195,8 @@ class AuthTests {
                         .content("""
                                 {
                                   "username": "max12",
-                                  "password": "Password1"
+                                  "password": "Password1",
+                                  "inviteCode": "DEVINVITE"
                                 }
                                 """))
                 .andExpect(status().isConflict())
@@ -230,7 +231,8 @@ class AuthTests {
                         .content("""
                                 {
                                   "username": "new-user",
-                                  "password": "Password1"
+                                  "password": "Password1",
+                                  "inviteCode": "DEVINVITE"
                                 }
                                 """))
                 .andExpect(status().isOk())

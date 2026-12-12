@@ -55,7 +55,7 @@ class MuscleGroupTests {
 
     private String tokenFor(String username) {
         Long id = userRepository.findByUsernameIgnoreCase(username).orElseThrow().getId();
-        return jwtService.generateAccessToken(id.toString());
+        return jwtService.generateAccessToken(id.toString(), "USER");
     }
 
     private String getAsMax(String path) throws Exception {

@@ -60,7 +60,7 @@ class UserSettingsTests {
     }
 
     private String tokenFor(String username) {
-        return "Bearer " + jwtService.generateAccessToken(userId(username).toString());
+        return "Bearer " + jwtService.generateAccessToken(userId(username).toString(), "USER");
     }
 
     private void flushAndClear() {
@@ -190,7 +190,8 @@ class UserSettingsTests {
                         .content("""
                                 {
                                   "username": "settings-user",
-                                  "password": "Password1"
+                                  "password": "Password1",
+                                  "inviteCode": "DEVINVITE"
                                 }
                                 """))
                 .andExpect(status().isOk());
