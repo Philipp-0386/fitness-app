@@ -7,10 +7,12 @@ import java.time.Instant;
  *
  * @param username Login name
  * @param email Email address, {@code null} if none is stored
+ * @param role USER or ADMIN
  * @param createdAt Time of sign-up
  */
 public record UserResponse(
         String username,
         String email,
+        String role,
         Instant createdAt
 ) {}

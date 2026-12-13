@@ -8,5 +8,6 @@ export function mapFormToPayload(form: SignUpFormValues, locale: Locale): SignUp
     username: form.username.trim(),
     password: form.password,
     language: locale === 'de' ? 'DE' : 'EN',
+    inviteCode: form.inviteCode.trim(),
   };
 }

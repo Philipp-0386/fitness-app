@@ -61,7 +61,7 @@ export default function UpdateAccountDialog({ username, email }: Props) {
     if (isSaving) return;
     setError(null);
 
-    if (!newUsername || !password) {
+    if (!newUsername.trim() || !password) {
       setError(t('required'));
       return;
     }

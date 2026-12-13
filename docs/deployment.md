@@ -33,7 +33,7 @@ Only Caddy publishes ports on the host. Frontend, backend and database are reach
 ## Infrastructure
 
 | Component           | Choice                                                | Notes                                     |
-| ------------------- | ----------------------------------------------------- | ----------------------------------------- |
+| ------------------- | ------------------------------------------------------ | ----------------------------------------- |
 | Hosting             | Hetzner Cloud, CX23 (2 vCPU x86, 4 GB RAM, 40 GB)     | Shared, cost-optimized line               |
 | OS                  | Ubuntu 24.04 LTS                                      | Standard support until 2029               |
 | Container runtime   | Docker Engine + Compose plugin                        | Installed from Docker's official apt repo |
@@ -45,7 +45,7 @@ Only Caddy publishes ports on the host. Frontend, backend and database are reach
 Zone `avren.fit`:
 
 | Type | Name  | Target                                  | Proxy                 |
-| ---- | ----- | --------------------------------------- | --------------------- |
+| ---- | ------ | --------------------------------------- | --------------------- |
 | A    | `@`   | server IPv4                             | DNS only (grey cloud) |
 | AAAA | `@`   | server IPv6 (`::1` of the assigned /64) | DNS only (grey cloud) |
 | A    | `www` | server IPv4                             | DNS only (grey cloud) |
@@ -54,7 +54,7 @@ Zone `avren.fit`:
 Zone `ringelkamp.dev` (only the records relevant to the app; MX/SPF/DKIM belong to the contact address):
 
 | Type | Name  | Target                                  | Proxy                 |
-| ---- | ----- | --------------------------------------- | --------------------- |
+| ---- | ------ | --------------------------------------- | --------------------- |
 | A    | `fit` | server IPv4                             | DNS only (grey cloud) |
 | AAAA | `fit` | server IPv6                             | DNS only (grey cloud) |
 
@@ -67,7 +67,7 @@ The Cloudflare proxy is deliberately **off**: TLS is terminated by Caddy on the 
 ### Firewall (Hetzner Cloud Firewall)
 
 | Direction | Protocol | Port | Source        | Purpose                                      |
-| --------- | -------- | ---- | ------------- | -------------------------------------------- |
+| --------- | --------- | ---- | ------------- | -------------------------------------------- |
 | In        | TCP      | 22   | any IPv4/IPv6 | SSH                                          |
 | In        | TCP      | 80   | any IPv4/IPv6 | ACME HTTP-01 challenge + HTTP→HTTPS redirect |
 | In        | TCP      | 443  | any IPv4/IPv6 | HTTPS                                        |
@@ -102,7 +102,7 @@ The cloud firewall sits in front of the VM. This matters because Docker writes i
 Three files, layered:
 
 | File                    | Loaded when                                                     | Purpose                                                                                |
-| ----------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| ----------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `compose.yaml`          | always                                                          | Base definition of `db`, `backend`, `frontend`. **No published ports.**                |
 | `compose.override.yaml` | automatically, when no `-f` / `COMPOSE_FILE` is set (local dev) | Publishes 5432 / 8080 / 3000 for IntelliJ and `npm run dev`                            |
 | `compose.prod.yaml`     | explicitly, on the server                                       | Sets `SPRING_PROFILES_ACTIVE=prod`, requires the seed hashes, adds the `caddy` service, sets the `journald` logging driver for all services |
@@ -128,7 +128,7 @@ docker compose config --services             # db, backend, frontend, caddy
 ### Volumes
 
 | Volume         | Content                         | Loss means                                                      |
-| -------------- | ------------------------------- | --------------------------------------------------------------- |
+| -------------- | -------------------------------- | --------------------------------------------------------------- |
 | `pgdata`       | PostgreSQL data                 | **All user data gone**                                          |
 | `caddy_data`   | TLS certificates + ACME account | New certificate on next start (Let's Encrypt rate limits apply) |
 | `caddy_config` | Caddy autosaved config          | Nothing critical                                                |
@@ -193,7 +193,7 @@ Sign-up is not handled by Caddy (see [Sign-up](#sign-up)).
 ### Spring profiles and Flyway
 
 | Profile                   | Flyway locations          | Extra                                                           |
-| ------------------------- | ------------------------- | --------------------------------------------------------------- |
+| ------------------------- | -------------------------- | --------------------------------------------------------------- |
 | (base) `application.yaml` | `db/migration`            | Schema and reference data                                       |
 | `dev`                     | `db/migration`, `db/dev`  | Test users (seed at `V9001`), `out-of-order: true`, SQL logging |
 | `prod`                    | `db/migration`, `db/prod` | Repeatable seed `R__prod_seed_users.sql` for two accounts       |
@@ -205,16 +205,17 @@ Sign-up is not handled by Caddy (see [Sign-up](#sign-up)).
 
 ### Sign-up
 
-Registration is closed in production. Accounts are created by the admin only, and the privacy policy states that there is no public registration, so this is currently the intended state and not a temporary one.
+Sign-up needs an invite code. Only the admin creates invites (`POST /backend/admin/invites`, Me page), each with a number of uses and an expiry. `SignUpService.createUser` locks the invite row, accepts the code only while it has free uses and has not expired, and records which account used it. Unknown, used up and expired codes all answer `400` with code `INVITE_CODE_INVALID`.
 
-| Where                  | `app.signup.enabled` |
-| ---------------------- | -------------------- |
-| `application.yaml`     | `false`              |
-| `application-dev.yaml` | `true`               |
+| Where                  | `app.signup.enabled`                                   |
+| ---------------------- | ------------------------------------------------------ |
+| `application.yaml`     | `false`                                                |
+| `application-dev.yaml` | `true`                                                 |
+| `compose.prod.yaml`    | `APP_SIGNUP_ENABLED`, default `false` if not in `.env` |
 
-`prod` inherits the base value. `SignUpService.createUser` checks the flag before anything else, so a request neither creates an account nor reveals whether a username or email is taken. The backend answers `403` with code `SIGNUP_DISABLED` and logs a warning with the request path only (no IP).
+The flag is the kill switch. To close sign-up in prod, set `APP_SIGNUP_ENABLED=false` in `.env` (or remove it) and run `docker compose up -d`. `SignUpService.createUser` checks the flag before the invite code, so a request neither creates an account nor uses up an invite nor reveals whether a username is taken. The backend answers `403` with code `SIGNUP_DISABLED` and logs a warning with the request path only (no IP).
 
-The `/signup` page itself stays reachable and shows the "sign-ups are closed" banner. Reopening registration means setting the flag to `true` for prod and first changing the privacy policy, which currently rules out public registration.
+The `/signup` page itself stays reachable while the flag is off; submitting the form then shows "Sign-ups are currently closed". Any change to who can sign up must be matched in the privacy policy first.
 
 ### Auth cookies
 
@@ -228,7 +229,7 @@ Set by the Next.js BFF in `app/api/login/route.ts`:
 Values are never committed. The server copy has mode `600`.
 
 | Variable                                              | Purpose                                                                        |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`   | Database; only applied when `pgdata` is first created                          |
 | `JWT_SECRET`                                          | HS512 signing key, ≥ 64 bytes (generated with `openssl rand -hex 64`)          |
 | `API_DOCS_ENABLED`                                    | `false` in prod (Swagger UI / `/v3/api-docs` off)                              |
@@ -285,7 +286,7 @@ Therefore, on every reset of the production database, also replace `JWT_SECRET` 
 ## Known gaps / TODO
 
 | Item                                                                            | Why it matters                                                                                                                                      |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Backups** (Hetzner backups + `pg_dump` cron, copy off-server)                 | `pgdata` is the only copy of user data. Once in place, the privacy policy has to state how long deleted data stays in backups                       |
 | **Decision on Impressum**                                                       | Privacy policy is online (German only); whether an Impressum is needed is still undecided                                                           |
 | **Rejected access tokens on server-rendered pages**                             | The proxy only refreshes a token close to expiry. A token the backend rejects earlier (e.g. after a `JWT_SECRET` change) stays in the cookie for up to 15 min; route handlers clear it on 401, pages do not |

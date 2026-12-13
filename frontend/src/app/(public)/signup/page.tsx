@@ -1,12 +1,19 @@
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 
-import { SignUpClosedBanner, SignUpForm } from '@/features/signup';
+import { SignUpForm } from '@/features/signup';
 import { redirectIfAuthenticated } from '@/shared/auth/session';
 import { LanguageSwitch } from '@/shared/ui/language-switch';
 
-export default async function SignUpPage() {
+export default async function SignUpPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ code?: string | string[] }>;
+}) {
   await redirectIfAuthenticated();
+  const { code } = await searchParams;
+  // ?code=A&code=B arrives as an array; prefill only a single code
+  const initialCode = typeof code === 'string' ? code : undefined;
   const t = await getTranslations('signup');
 
   return (
@@ -19,8 +26,7 @@ export default async function SignUpPage() {
       </header>
 
       <h1 className="pt-6 pb-8 text-display">{t('title')}</h1>
-      <SignUpClosedBanner />
-      <SignUpForm />
+      <SignUpForm initialCode={initialCode} />
 
       <p className="mt-5 text-center text-meta text-text-secondary">
         {t('haveAccount')}{' '}

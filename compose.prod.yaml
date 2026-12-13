@@ -15,6 +15,7 @@ services:
     <<: *journald
     environment:
       SPRING_PROFILES_ACTIVE: prod
+      APP_SIGNUP_ENABLED: ${APP_SIGNUP_ENABLED:-false}
       SEED_ADMIN_PASSWORD_HASH: ${SEED_ADMIN_PASSWORD_HASH:?bcrypt hash for the seeded admin account}
       SEED_USER_PASSWORD_HASH: ${SEED_USER_PASSWORD_HASH:?bcrypt hash for the seeded user account}
 

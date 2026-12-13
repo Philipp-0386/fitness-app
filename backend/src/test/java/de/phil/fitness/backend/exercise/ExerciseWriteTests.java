@@ -70,7 +70,7 @@ class ExerciseWriteTests {
     private EntityManager entityManager;
 
     private String tokenFor(String username) {
-        return "Bearer " + jwtService.generateAccessToken(userId(username).toString());
+        return "Bearer " + jwtService.generateAccessToken(userId(username).toString(), "USER");
     }
 
     private Long userId(String username) {

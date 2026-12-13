@@ -13,7 +13,7 @@ import {
 import { SuccessfulSignUpResponse } from '../types/api.types';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import { CircleAlert, Eye, EyeOff } from 'lucide-react';
+import { CircleAlert, Eye, EyeOff, Ticket } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { Button } from '@/shared/ui/button';
@@ -24,8 +24,13 @@ type FormError = Partial<Record<keyof SignUpFormValues, string>>;
 
 type Touched = Partial<Record<keyof SignUpFormValues, boolean>>;
 
-export default function UserForm() {
+type Props = {
+  initialCode?: string;
+};
+
+export default function UserForm({ initialCode }: Props) {
   const [form, setForm] = useState<SignUpFormValues>({
+    inviteCode: initialCode ?? '',
     username: '',
     password: '',
     confirmPassword: '',
@@ -70,6 +75,9 @@ export default function UserForm() {
     currentForm: SignUpFormValues,
   ): string | undefined {
     switch (name) {
+      case 'inviteCode':
+        if (!value.trim()) return t('check.inviteCodeRequired');
+        return undefined;
       case 'username':
         if (!value.trim()) return t('check.usernameRequired');
         if (value.length < 5 || value.length > 32) return t('check.usernameLength');
@@ -125,6 +133,7 @@ export default function UserForm() {
     setGeneralErrors(null);
 
     const allTouched: Touched = {
+      inviteCode: true,
       username: true,
       password: true,
       confirmPassword: true,
@@ -179,6 +188,39 @@ export default function UserForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
+      <div className="mb-6 rounded-card bg-surface p-4">
+        <p className="mb-4 flex items-center gap-3 text-meta font-semibold">
+          <Ticket className="size-4 shrink-0 text-text-secondary" aria-hidden="true" />
+          {t('inviteTitle')}
+        </p>
+        <Label className="mb-1.5" htmlFor="inviteCode">
+          {t('inviteCode')}
+        </Label>
+        <Input
+          className="font-semibold tracking-wider uppercase tabular-nums"
+          name="inviteCode"
+          id="inviteCode"
+          value={form.inviteCode}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          autoComplete="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          aria-invalid={!!(touched.inviteCode && fieldErrors.inviteCode)}
+          aria-describedby={
+            touched.inviteCode && fieldErrors.inviteCode ? 'inviteCode-error' : undefined
+          }
+        />
+        {touched.inviteCode && fieldErrors.inviteCode && (
+          <p
+            id="inviteCode-error"
+            className="mt-1 flex items-center gap-1.5 text-meta text-danger"
+          >
+            <CircleAlert className="size-4 shrink-0" aria-hidden="true" />
+            {fieldErrors.inviteCode}
+          </p>
+        )}
+      </div>
       <div className="mb-4">
         <Label className="mb-1.5" htmlFor="username">
           {t('username')}

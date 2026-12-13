@@ -58,7 +58,7 @@ abstract class WorkoutTestBase {
 
     protected String tokenFor(String username) {
         Long id = userRepository.findByUsernameIgnoreCase(username).orElseThrow().getId();
-        return "Bearer " + jwtService.generateAccessToken(id.toString());
+        return "Bearer " + jwtService.generateAccessToken(id.toString(), "USER");
     }
 
     /** Writes pending changes to the database and forgets all loaded entities, so the next read hits the database. */

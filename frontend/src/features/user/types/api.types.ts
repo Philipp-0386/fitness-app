@@ -2,6 +2,7 @@
 export type User = {
   username: string;
   email: string | null;
+  role: 'USER' | 'ADMIN';
   createdAt: string;
 };
 

@@ -81,7 +81,7 @@ class ProgramWriteTests {
     }
 
     private String tokenFor(String username) {
-        return "Bearer " + jwtService.generateAccessToken(userId(username).toString());
+        return "Bearer " + jwtService.generateAccessToken(userId(username).toString(), "USER");
     }
 
     /** Creates a routine with one exercise for the user and returns its id. */
