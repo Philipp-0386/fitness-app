@@ -109,5 +109,5 @@ Access tokens stay valid for up to 15 minutes after a logout or password change,
 looked up. A stolen refresh token is not detected, that would need strict rotation with reuse
 detection. Both are accepted for now.
 
-Other known limits: no roles and no username in the token (only `sub` and `type`).
+Other known limits: no username in the token (only `sub`, `type` and, on access tokens, `role`).
 HMAC (HS512) stays until auth and resource server are separated.

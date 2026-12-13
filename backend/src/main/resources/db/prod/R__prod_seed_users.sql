@@ -3,7 +3,9 @@
 
 -- userdata
 UPDATE userdata SET username = 'luca1' WHERE username = 'luca';
-UPDATE userdata SET username = 'tester', role_id = 1 WHERE username = 'admin';
+-- guarded: once 'admin' is free, someone else can take it, and this must not collide with 'tester' on a rerun
+UPDATE userdata SET username = 'tester', role_id = 1 WHERE username = 'admin'
+    AND NOT EXISTS (SELECT 1 FROM userdata WHERE lower(username) = 'tester');
 INSERT INTO userdata (username, email, password_hashed, role_id)
 VALUES ('tester', 'admin@fitness.local', '${seed_admin_password_hash}', 1)
 ON CONFLICT (username) DO NOTHING;

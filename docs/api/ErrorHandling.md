@@ -50,8 +50,9 @@ comparison against a misspelled code fails to compile. A new code in the backend
 | `USERNAME_ALREADY_TAKEN` | 409    | sign-up; `PUT /backend/me` when another user has the username                                                                                               |
 | `DEFAULT_ROLE_NOT_FOUND` | 500    | sign-up, missing seed data; the client only gets a generic message                                                                                          |
 | `SIGNUP_DISABLED`        | 403    | `SignUpDisabledException` from `SignUpService` when `app.signup.enabled` is false; checked before the duplicate checks                                      |
+| `INVITE_CODE_INVALID`    | 400    | `InviteCodeInvalidException` from `SignUpService`: unknown, used up or expired code; checked after the kill switch, before the username check               |
 | `UNAUTHENTICATED`        | 401    | security filter chain, no valid access token; `UserNotFoundException` on `/backend/me` and `/backend/me/settings` when the token's user was deleted; `InvalidRefreshTokenException` on `/backend/auth/refresh` |
-| `ACCESS_DENIED`          | 403    | ownership checks, and the filter chain                                                                                                                      |
+| `ACCESS_DENIED`          | 403    | ownership checks, the filter chain, and non-admins on `/backend/admin/**`                                                                                   |
 | `EXERCISE_NOT_FOUND`     | 404    | `ExerciseNotFoundException` from `ExerciseService`: missing, soft deleted or owned by someone else; deliberately not 403, which would confirm the id exists |
 | `GLOBAL_EXERCISE_NOT_EDITABLE` | 403 | `GlobalExerciseNotEditableException` on `PUT` and `DELETE /backend/exercises/{id}` for a global catalog entry; 403 instead of 404, global exercises are visible to everyone |
 | `TRACKING_TYPE_LOCKED`   | 409    | `TrackingTypeLockedException` on `PUT /backend/exercises/{id}` when the tracking type changes while a routine references the exercise |
