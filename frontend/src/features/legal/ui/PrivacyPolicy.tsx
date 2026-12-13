@@ -72,7 +72,7 @@ export default async function PrivacyPolicy() {
           keine Einnahmen.
         </p>
         <p>Die verwendeten Begriffe sind nicht geschlechtsspezifisch.</p>
-        <p>Stand: 7. Dezember 2026</p>
+        <p>Stand: 13. Dezember 2026</p>
 
         <h2>Inhaltsübersicht</h2>
         <ul className={cardListClass}>
@@ -543,7 +543,8 @@ export default async function PrivacyPolicy() {
         <ul className={cardListClass}>
           <li>
             <strong>Verarbeitete Datenarten:</strong> Meta-, Kommunikations- und
-            Verfahrensdaten (Anmelde-Token mit pseudonymer Nutzer-ID und Ablaufzeitpunkt).
+            Verfahrensdaten (Anmelde-Token mit pseudonymer Nutzer-ID, Rolle und
+            Ablaufzeitpunkt).
           </li>
           <li>
             <strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher, Nutzer
@@ -557,10 +558,11 @@ export default async function PrivacyPolicy() {
 
         <h2 id="m367">Registrierung, Anmeldung und Nutzerkonto</h2>
         <p>
-          Eine öffentliche Registrierung ist nicht möglich. Nutzerkonten werden
-          ausschließlich von mir persönlich angelegt. Für das Nutzerkonto werden
-          Nutzername, Passwort und die gewählte Sprache verarbeitet. Eine E-Mail-Adresse
-          ist nicht erforderlich; Nutzer können freiwillig eine in den Kontoeinstellungen
+          Ein Nutzerkonto kann nur mit einem Einladungscode angelegt werden, den ich
+          persönlich vergebe. Zum Konto speichere ich, welche Einladung bei der
+          Registrierung verwendet wurde und wann. Für das Nutzerkonto werden Nutzername,
+          Passwort und die gewählte Sprache verarbeitet. Eine E-Mail-Adresse ist nicht
+          erforderlich; Nutzer können freiwillig eine in den Kontoeinstellungen
           hinterlegen und dort jederzeit wieder entfernen. Sie dient ausschließlich dazu,
           ein Konto bei einer Anfrage (z. B. nach vergessenem Passwort) eindeutig dem
           Nutzer zuzuordnen und den Zugang wiederherzustellen. Das Passwort wird
@@ -583,17 +585,20 @@ export default async function PrivacyPolicy() {
         <p>
           Nutzer können ihre Kontodaten (Nutzername, E-Mail-Adresse, Passwort und Sprache)
           in den Kontoeinstellungen jederzeit ändern und ihr Konto dort selbst löschen.
-          Dabei werden alle zugehörigen Daten gelöscht. Alternativ ist die Löschung auf
-          Anfrage per E-Mail an{' '}
+          Dabei werden alle zugehörigen Daten gelöscht. Erhalten bleibt nur der Vermerk,
+          dass und wann die Einladung verwendet wurde, ohne Nutzernamen. Trägt die
+          Einladung eine Bezeichnung, etwa einen Vornamen, kann daraus erkennbar bleiben,
+          für wen sie gedacht war. Alternativ ist die Löschung auf Anfrage per E-Mail an{' '}
           <a href="mailto:kontakt@ringelkamp.dev">kontakt@ringelkamp.dev</a> möglich.
         </p>
         <ul className={cardListClass}>
           <li>
             <strong>Verarbeitete Datenarten:</strong> Bestandsdaten (Nutzername,
-            Passwort-Hash, gewählte Sprache, freiwillig hinterlegte E-Mail-Adresse);
-            Inhaltsdaten (von Nutzern angelegte Trainingsdaten); Meta-, Kommunikations-
-            und Verfahrensdaten (Zeitpunkte der Erstellung und Änderung); Protokolldaten
-            (pseudonyme Nutzer-ID in technischen Fehlerprotokollen).
+            Passwort-Hash, gewählte Sprache, freiwillig hinterlegte E-Mail-Adresse,
+            verwendete Einladung und Zeitpunkt der Registrierung); Inhaltsdaten (von
+            Nutzern angelegte Trainingsdaten); Meta-, Kommunikations- und Verfahrensdaten
+            (Zeitpunkte der Erstellung und Änderung); Protokolldaten (pseudonyme Nutzer-ID
+            in technischen Fehlerprotokollen).
           </li>
           <li>
             <strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher, Nutzer
@@ -609,7 +614,8 @@ export default async function PrivacyPolicy() {
           <li>
             <strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im
             Abschnitt „Allgemeine Informationen zur Datenspeicherung und Löschung“;
-            Löschung bei Löschung des Nutzerkontos.
+            Löschung bei Löschung des Nutzerkontos, ausgenommen der oben genannte Vermerk
+            zur Einladung.
           </li>
           <li>
             <strong>Rechtsgrundlagen:</strong> Vertragserfüllung und vorvertragliche

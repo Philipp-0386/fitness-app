@@ -215,7 +215,7 @@ Sign-up needs an invite code. Only the admin creates invites (`POST /backend/adm
 
 The flag is the kill switch. To close sign-up in prod, set `APP_SIGNUP_ENABLED=false` in `.env` (or remove it) and run `docker compose up -d`. `SignUpService.createUser` checks the flag before the invite code, so a request neither creates an account nor uses up an invite nor reveals whether a username is taken. The backend answers `403` with code `SIGNUP_DISABLED` and logs a warning with the request path only (no IP).
 
-The `/signup` page itself stays reachable and shows the "sign-ups are closed" banner while the flag is off. Any change to who can sign up must be matched in the privacy policy first.
+The `/signup` page itself stays reachable while the flag is off; submitting the form then shows "Sign-ups are currently closed". Any change to who can sign up must be matched in the privacy policy first.
 
 ### Auth cookies
 
