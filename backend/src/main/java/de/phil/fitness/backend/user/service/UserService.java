@@ -2,7 +2,9 @@ package de.phil.fitness.backend.user.service;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 import de.phil.fitness.backend.auth.token.JwtService;
@@ -38,6 +40,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class UserService {
     private static final long DEFAULT_ROLE_ID = 1L;
+    // names that look official or belong to the prod seed, lower case
+    private static final Set<String> RESERVED_USERNAMES = Set.of("admin", "administrator", "root", "tester", "luca1");
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
@@ -61,10 +65,11 @@ public class UserService {
 
     /**
      * @param username username to check, must not be {@code null}
-     * @return {@code true} if a user with this username already exists, ignoring case
+     * @return {@code true} if a user with this username already exists or the name is reserved, ignoring case
      */
-    public boolean existsByUsername(String username) {
-        return userRepository.existsByUsernameIgnoreCase(username);
+    public boolean isUsernameTaken(String username) {
+        return RESERVED_USERNAMES.contains(username.strip().toLowerCase(Locale.ROOT))
+                || userRepository.existsByUsernameIgnoreCase(username);
     }
 
     /**
@@ -156,7 +161,7 @@ public class UserService {
     public UserResponse updateUser(Long userId, UserUpdateRequest req) {
         User user = loadUser(userId);
         verifyPassword(user, req.currentPassword());
-        if(!req.username().equalsIgnoreCase(user.getUsername()) && userRepository.existsByUsernameIgnoreCase(req.username())) {
+        if(!req.username().equalsIgnoreCase(user.getUsername()) && isUsernameTaken(req.username())) {
             throw new UsernameAlreadyTakenException("Username already taken!");
         }
         String email = req.email() == null || req.email().isBlank() ? null : req.email();

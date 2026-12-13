@@ -46,7 +46,7 @@ public class SignUpService {
         }
         log.debug("User creation initiated");
         InviteCode invite = inviteService.claim(dto.inviteCode());
-        if(userService.existsByUsername(dto.username())) {
+        if(userService.isUsernameTaken(dto.username())) {
             throw new UsernameAlreadyTakenException(
                     "Username already taken!");
         }

@@ -47,7 +47,7 @@ comparison against a misspelled code fails to compile. A new code in the backend
 | `INVALID_CREDENTIALS`    | 401    | `BadCredentialsException` from `LoginService`                                                                                                               |
 | `TOO_MANY_LOGIN_ATTEMPTS` | 429   | `LoginService` after 5 failed attempts for a username, for up to 15 minutes; checked before the credentials                                                 |
 | `EMAIL_ALREADY_EXISTS`   | 409    | sign-up; `PUT /backend/me` when another user has the email                                                                                                  |
-| `USERNAME_ALREADY_TAKEN` | 409    | sign-up; `PUT /backend/me` when another user has the username                                                                                               |
+| `USERNAME_ALREADY_TAKEN` | 409    | sign-up; `PUT /backend/me` when another user has the username or it is reserved (`UserService.RESERVED_USERNAMES`)                                          |
 | `DEFAULT_ROLE_NOT_FOUND` | 500    | sign-up, missing seed data; the client only gets a generic message                                                                                          |
 | `SIGNUP_DISABLED`        | 403    | `SignUpDisabledException` from `SignUpService` when `app.signup.enabled` is false; checked before the duplicate checks                                      |
 | `INVITE_CODE_INVALID`    | 400    | `InviteCodeInvalidException` from `SignUpService`: unknown, used up or expired code; checked after the kill switch, before the username check               |
