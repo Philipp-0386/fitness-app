@@ -471,6 +471,7 @@
   },
   "invites": {
     "title": "Einladungen",
+    "all": "Alle Einladungen",
     "new": "Neue Einladung",
     "created": "Einladung erstellt",
     "label": "Label",
