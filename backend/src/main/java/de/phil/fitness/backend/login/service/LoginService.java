@@ -13,6 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -39,7 +40,8 @@ public class LoginService {
     }
 
     public LoginResponse login(LoginRequest request) {
-        String username = request.username();
+        // usernames match regardless of case, so every spelling has to share one attempt counter
+        String username = request.username().toLowerCase(Locale.ROOT);
 
         AtomicInteger failures = failedAttempts.getIfPresent(username);
         if (failures != null && failures.get() >= MAX_FAILED_ATTEMPTS) {

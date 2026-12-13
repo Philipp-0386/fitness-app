@@ -68,7 +68,7 @@ public class UserService {
      * @return {@code true} if a user with this username already exists or the name is reserved, ignoring case
      */
     public boolean isUsernameTaken(String username) {
-        return RESERVED_USERNAMES.contains(username.strip().toLowerCase(Locale.ROOT))
+        return RESERVED_USERNAMES.contains(username.toLowerCase(Locale.ROOT))
                 || userRepository.existsByUsernameIgnoreCase(username);
     }
 

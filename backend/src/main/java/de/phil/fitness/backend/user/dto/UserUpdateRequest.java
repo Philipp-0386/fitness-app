@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * @param username New login name, may equal the current one
+ * @param username New login name, may equal the current one. Surrounding whitespace is removed.
  * @param email New email address, may equal the current one. Optional, {@code null} or blank removes it.
  * @param currentPassword Confirms the change, must match the stored password
  */
@@ -17,4 +17,8 @@ public record UserUpdateRequest(
         @Size(max=64)
         String email,
         @NotBlank String currentPassword
-) {}
+) {
+    public UserUpdateRequest {
+        username = username == null ? null : username.strip();
+    }
+}
