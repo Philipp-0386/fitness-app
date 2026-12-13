@@ -18,6 +18,8 @@ export type ErrorCode =
   | 'UNAUTHENTICATED'
   // Spring backend (signup)
   | 'SIGNUP_DISABLED'
+  // Spring backend (invite)
+  | 'INVITE_CODE_INVALID'
   // Spring backend (user)
   | 'DEFAULT_ROLE_NOT_FOUND'
   | 'EMAIL_ALREADY_EXISTS'
@@ -59,6 +61,7 @@ export type ErrorCode =
   | 'ACTIVE_WORKOUT_FETCH_FAILED'
   | 'USER_FETCH_FAILED'
   | 'SETTINGS_FETCH_FAILED'
+  | 'INVITES_FETCH_FAILED'
   | 'EXERCISE_FETCH_FAILED'
   | 'EXERCISES_FETCH_FAILED'
   | 'MUSCLE_GROUPS_FETCH_FAILED'

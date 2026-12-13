@@ -108,9 +108,7 @@
   },
   "signup": {
     "title": "Registrieren",
-    "closedLabel": "Registrierungsstatus",
-    "closedTitle": "Registrierungen sind geschlossen.",
-    "closedText": "Konten werden nur auf Einladung erstellt.",
+    "inviteTitle": "Registrierung nur mit Einladung.",
     "username": "Benutzername",
     "email": "E-Mail",
     "password": "Passwort",
@@ -131,13 +129,15 @@
       "passwordLength": "Verwende mindestens 8 Zeichen",
       "passwordPattern": "Verwende einen Großbuchstaben, einen Kleinbuchstaben und eine Ziffer",
       "confirmRequired": "Wiederhole dein Passwort",
-      "confirmMismatch": "Die Passwörter stimmen nicht überein"
+      "confirmMismatch": "Die Passwörter stimmen nicht überein",
+      "inviteCodeRequired": "Gib deinen Einladungscode ein"
     },
     "errors": {
       "signupDisabled": "Registrierungen sind derzeit geschlossen. Es wurde kein Konto erstellt.",
       "usernameTaken": "Dieser Benutzername ist bereits vergeben. Bitte wähle einen anderen.",
       "emailTaken": "Mit dieser E-Mail-Adresse gibt es bereits ein Konto. Bitte verwende eine andere."
-    }
+    },
+    "inviteCode": "Einladungscode"
   },
   "logout": {
     "submit": "Abmelden",
@@ -469,6 +469,31 @@
       "invalidPassword": "Das Passwort ist falsch."
     }
   },
+  "invites": {
+    "title": "Einladungen",
+    "new": "Neue Einladung",
+    "created": "Einladung erstellt",
+    "label": "Label",
+    "optional": "Optional",
+    "uses": "Nutzungen",
+    "validFor": "Gültig für",
+    "unit": "Einheit",
+    "days": "Tage",
+    "hours": "Stunden",
+    "submit": "Einladung erstellen",
+    "submitting": "Wird erstellt...",
+    "share": "Teilen",
+    "copied": "Link kopiert",
+    "done": "Fertig",
+    "noLabel": "Kein Label",
+    "deletedAccount": "Gelöschter Account",
+    "usedUp": "aufgebraucht",
+    "expired": "abgelaufen",
+    "daysLeft": "noch {days, plural, one {# Tag} other {# Tage}}",
+    "hoursLeft": "noch {hours, plural, one {# Stunde} other {# Stunden}}",
+    "empty": "Noch keine Einladungen.",
+    "invalidNumber": "Gib ganze Zahlen ab 1 ein."
+  },
   "progress": {
     "title": "Fortschritt",
     "text": "In Entwicklung. Bestleistungen, Volumen und Progression erscheinen hier."
@@ -659,6 +684,10 @@
     "name": {
       "NotBlank": "Gib einen Namen ein.",
       "Size": "Der Name darf höchstens 128 Zeichen lang sein."
+    },
+    "INVITE_CODE_INVALID": "Dieser Code ist ungültig, abgelaufen oder aufgebraucht.",
+    "inviteCode": {
+      "NotBlank": "Gib deinen Einladungscode ein."
     }
   }
 }

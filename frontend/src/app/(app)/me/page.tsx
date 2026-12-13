@@ -3,6 +3,7 @@ import { ChevronRight, ExternalLink } from 'lucide-react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 
 import { LogoutButton } from '@/features/home';
+import { InviteSection, fetchInvites } from '@/features/invites';
 import {
   ChangePasswordDialog,
   DeleteAccountDialog,
@@ -21,6 +22,9 @@ export default async function MePage() {
   await requireSession();
 
   const [user, settings] = await Promise.all([fetchMe(), fetchSettings()]);
+  // the role in an access token can lag up to 15 minutes behind the database; the page must
+  // stay usable then, the section appears after the next refresh
+  const invites = user.role === 'ADMIN' ? await fetchInvites().catch(() => null) : null;
   const t = await getTranslations('me');
   const tNav = await getTranslations('nav');
   const locale = await getLocale();
@@ -72,6 +76,8 @@ export default async function MePage() {
       </section>
 
       <UnitSettings initialSettings={settings} />
+
+      {invites && <InviteSection invites={invites} />}
 
       <nav aria-labelledby="info-title" className="mx-4 mt-8 lg:hidden">
         <h2 id="info-title" className="mb-3 text-title">

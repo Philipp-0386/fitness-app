@@ -12,6 +12,11 @@ export function evaluateApiError(error: ApiError) {
         generalError: 'usernameTaken',
         fieldErrors: error.fieldErrors ?? {},
       } as const;
+    case 'INVITE_CODE_INVALID':
+      return {
+        generalError: null,
+        fieldErrors: { inviteCode: 'INVITE_CODE_INVALID' },
+      } as const;
     default:
       return { generalError: null, fieldErrors: error.fieldErrors ?? {} } as const;
   }

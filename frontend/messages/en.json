@@ -108,9 +108,7 @@
   },
   "signup": {
     "title": "Sign up",
-    "closedLabel": "Sign-up status",
-    "closedTitle": "Sign-ups are closed.",
-    "closedText": "Accounts are created on invitation.",
+    "inviteTitle": "Sign-up by invitation only.",
     "username": "Username",
     "email": "Email",
     "password": "Password",
@@ -131,13 +129,15 @@
       "passwordLength": "Use at least 8 characters",
       "passwordPattern": "Include an uppercase letter, a lowercase letter and a number",
       "confirmRequired": "Repeat your password",
-      "confirmMismatch": "Passwords don't match"
+      "confirmMismatch": "Passwords don't match",
+      "inviteCodeRequired": "Enter your invite code"
     },
     "errors": {
       "signupDisabled": "Sign-ups are currently closed. No account was created.",
       "usernameTaken": "This username is already taken. Please choose another one.",
       "emailTaken": "An account with this email already exists. Please use another one."
-    }
+    },
+    "inviteCode": "Invite code"
   },
   "logout": {
     "submit": "Log Out",
@@ -469,6 +469,31 @@
       "invalidPassword": "The password is incorrect."
     }
   },
+  "invites": {
+    "title": "Invites",
+    "new": "New Invite",
+    "created": "Invite Created",
+    "label": "Label",
+    "optional": "Optional",
+    "uses": "Uses",
+    "validFor": "Valid for",
+    "unit": "Unit",
+    "days": "Days",
+    "hours": "Hours",
+    "submit": "Create Invite",
+    "submitting": "Creating...",
+    "share": "Share",
+    "copied": "Link copied",
+    "done": "Done",
+    "noLabel": "No label",
+    "deletedAccount": "Deleted account",
+    "usedUp": "used up",
+    "expired": "expired",
+    "daysLeft": "{days, plural, one {# day} other {# days}} left",
+    "hoursLeft": "{hours, plural, one {# hour} other {# hours}} left",
+    "empty": "No invites yet.",
+    "invalidNumber": "Enter whole numbers of at least 1."
+  },
   "progress": {
     "title": "Progress",
     "text": "In development. Records, volume and progression will show up here."
@@ -659,6 +684,10 @@
     "name": {
       "NotBlank": "Enter a name.",
       "Size": "The name can be at most 128 characters long."
+    },
+    "INVITE_CODE_INVALID": "This code is invalid, expired or used up.",
+    "inviteCode": {
+      "NotBlank": "Enter your invite code."
     }
   }
 }
