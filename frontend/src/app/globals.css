@@ -178,6 +178,9 @@
     scrollbar-color: var(--color-surface-overlay) transparent;
     touch-action: manipulation;
   }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
   body {
     @apply bg-background text-body text-foreground antialiased;
   }
