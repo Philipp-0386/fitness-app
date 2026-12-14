@@ -59,7 +59,6 @@ function ActiveWorkout({ workout, catalog, muscleGroups }: ActiveWorkoutViewProp
   const t = useTranslations('workouts');
   const errorMessage = useErrorMessage();
   const [exercises, setExercises] = useState(workout.exercises);
-  const [current, setCurrent] = useState(0);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [exerciseSheetOpen, setExerciseSheetOpen] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
@@ -85,6 +84,15 @@ function ActiveWorkout({ workout, catalog, muscleGroups }: ActiveWorkoutViewProp
         ];
       }),
     );
+  });
+
+  const [current, setCurrent] = useState(() => {
+    const lastLogged = workout.exercises.findLastIndex((e) => e.sets.length > 0);
+    if (lastLogged === -1) return 0;
+    const hasOpen = rows[workout.exercises[lastLogged].id].some(
+      (r) => r.status === 'open',
+    );
+    return hasOpen ? lastLogged : Math.min(lastLogged + 1, workout.exercises.length - 1);
   });
 
   useEffect(() => {

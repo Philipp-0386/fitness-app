@@ -71,7 +71,12 @@ export default function ExercisePicker({
   );
 
   return (
-    <Sheet ref={dialogRef} onClose={handleClose} aria-labelledby="exercise-picker-title">
+    <Sheet
+      ref={dialogRef}
+      onClose={handleClose}
+      aria-labelledby="exercise-picker-title"
+      className="h-[85dvh]"
+    >
       <div className="flex items-center justify-between gap-3">
         <h2 id="exercise-picker-title" className="text-title">
           {t('picker.title')}
