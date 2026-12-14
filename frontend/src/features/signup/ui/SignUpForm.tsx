@@ -6,6 +6,7 @@ import { signUp } from '../client/sign-up.client';
 import { mapFormToPayload } from '../mapper/form-to-request.mapper';
 import { ApiError } from '@/shared/api/errors/api-error';
 import { evaluateApiError } from './api-error-evaluate';
+import { login } from '@/features/login/client/login.client';
 import {
   useErrorMessage,
   useFieldErrorMessage,
@@ -157,9 +158,13 @@ export default function UserForm({ initialCode }: Props) {
 
       toast.success(t('created', { username: result.username }));
 
-      setTimeout(() => {
-        router.push('/');
-      }, 2500);
+      try {
+        await login({ username: request.username, password: request.password });
+        router.replace('/dashboard');
+        router.refresh();
+      } catch {
+        router.replace('/login');
+      }
     } catch (error) {
       // Only re-enable on failure; on success the button stays locked until the redirect.
       setIsSubmitting(false);
