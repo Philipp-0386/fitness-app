@@ -1,6 +1,6 @@
 'use client';
 
-import { Search } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
@@ -11,6 +11,7 @@ import { listRowClass } from '@/shared/ui/list';
 import { Sheet } from '@/shared/ui/sheet';
 import { MuscleFilter, matchesMuscleFilter } from '../lib/muscle-filter';
 import { Exercise, ExerciseType, MuscleGroup } from '../types/api.types';
+import ExerciseEditor from './ExerciseEditor';
 import ExerciseTypeFilter from './ExerciseTypeFilter';
 import MuscleGroupFilter from './MuscleGroupFilter';
 
@@ -26,7 +27,7 @@ type ExercisePickerProps = {
   onClose: () => void;
 };
 
-//sheet for choosing one exercise, opened and closed by the caller
+//sheet for choosing one exercise or creating a missing one, opened and closed by the caller
 export default function ExercisePicker({
   exercises,
   muscleGroups,
@@ -36,12 +37,16 @@ export default function ExercisePicker({
   onClose,
 }: ExercisePickerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const editorRef = useRef<HTMLDialogElement>(null);
   const t = useTranslations('exercises');
   const tCommon = useTranslations('common');
   const [query, setQuery] = useState('');
   const [owner, setOwner] = useState<'all' | 'yours'>('all');
   const [type, setType] = useState<'all' | ExerciseType>('all');
   const [muscle, setMuscle] = useState<MuscleFilter | null>(null);
+  const [creating, setCreating] = useState(false);
+  // Exercises created here, the list from the server does not hold them until the page loads again.
+  const [created, setCreated] = useState<Exercise[]>([]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -60,8 +65,14 @@ export default function ExercisePicker({
     onClose();
   }
 
+  function handleCreated(exercise: Exercise) {
+    setCreated([exercise, ...created]);
+    editorRef.current?.close();
+    onSelect(exercise);
+  }
+
   const search = query.trim().toLowerCase();
-  const visible = exercises.filter(
+  const visible = [...created, ...exercises].filter(
     (exercise) =>
       !excludedIds?.includes(exercise.id) &&
       (owner === 'all' || exercise.custom) &&
@@ -139,6 +150,19 @@ export default function ExercisePicker({
         </div>
       </div>
 
+      <Button
+        type="button"
+        aria-haspopup="dialog"
+        className="mt-3 w-full"
+        onClick={() => {
+          setCreating(true);
+          editorRef.current?.showModal();
+        }}
+      >
+        <Plus aria-hidden="true" />
+        {t('newExercise')}
+      </Button>
+
       {visible.length > 0 ? (
         <ul className="mt-3 divide-y divide-field-on-overlay">
           {visible.map((exercise) => {
@@ -187,6 +211,34 @@ export default function ExercisePicker({
           })}
         </p>
       )}
+
+      {/* Only Cancel closes it, so a stray tap or swipe does not throw the input away. */}
+      <Sheet
+        ref={editorRef}
+        onClose={(e) => {
+          e.stopPropagation();
+          setCreating(false);
+        }}
+        onCancel={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
+        }}
+        aria-label={t('newExercise')}
+        className="h-[85dvh] pt-0 lg:pt-0"
+      >
+        {creating && (
+          // The editor is built for a page, inside a sheet its colors move one step lighter.
+          <div className="-mx-4 [--app-top-inset:0px] [--color-bg:var(--color-surface-overlay)] [--color-border-strong:var(--color-border-on-overlay)] [--color-border-subtle:var(--color-field-on-overlay)] [--color-surface-raised:var(--color-field-on-overlay)] [--color-text-tertiary:var(--color-text-secondary)] lg:-mx-6">
+            <ExerciseEditor
+              exercise={null}
+              muscleGroups={muscleGroups}
+              initialName={query.trim()}
+              onCreated={handleCreated}
+              onCancel={() => editorRef.current?.close()}
+            />
+          </div>
+        )}
+      </Sheet>
     </Sheet>
   );
 }

@@ -43,11 +43,23 @@ type ExerciseEditorProps = {
   /** null for a new exercise. */
   exercise: Exercise | null;
   muscleGroups: MuscleGroup[];
+  /** Prefills the name of a new exercise. */
+  initialName?: string;
+  /** Replaces opening the new exercise's page, for an editor shown in a sheet. */
+  onCreated?: (exercise: Exercise) => void;
+  /** Replaces going back when a new exercise is cancelled. */
+  onCancel?: () => void;
 };
 
-export default function ExerciseEditor({ exercise, muscleGroups }: ExerciseEditorProps) {
+export default function ExerciseEditor({
+  exercise,
+  muscleGroups,
+  initialName = '',
+  onCreated,
+  onCancel,
+}: ExerciseEditorProps) {
   const router = useRouter();
-  const [name, setName] = useState(exercise?.name ?? '');
+  const [name, setName] = useState(exercise?.name ?? initialName);
   const [description, setDescription] = useState(exercise?.description ?? '');
   const [trackingType, setTrackingType] = useState<TrackingType>(
     exercise?.trackingType ?? 'WEIGHT_REPS',
@@ -95,6 +107,10 @@ export default function ExerciseEditor({ exercise, muscleGroups }: ExerciseEdito
       const saved = exercise
         ? await updateExercise(String(exercise.id), payload)
         : await createExercise(payload);
+      if (onCreated) {
+        onCreated(saved);
+        return;
+      }
       toast.success(exercise ? t('editor.saved') : t('editor.created'));
       router.replace(`/exercises/${saved.id}`);
       router.refresh();
@@ -126,7 +142,12 @@ export default function ExerciseEditor({ exercise, muscleGroups }: ExerciseEdito
             </Link>
           ) : (
             // A new exercise is only reached from a list, so going back avoids a second list entry.
-            <button type="button" onClick={() => router.back()} className={cancelClass}>
+            <button
+              type="button"
+              onClick={onCancel ?? (() => router.back())}
+              disabled={isSaving}
+              className={cancelClass}
+            >
               {tCommon('cancel')}
             </button>
           )}
