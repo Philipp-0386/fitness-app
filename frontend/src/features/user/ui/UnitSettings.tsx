@@ -12,16 +12,6 @@ import { listClass } from '@/shared/ui/list';
 import { updateSettings } from '../client/update-settings.client';
 import { UserSettings } from '../types/api.types';
 
-const weightOptions = [
-  { value: 'KG', label: 'kg' },
-  { value: 'LB', label: 'lb' },
-] as const;
-
-const distanceOptions = [
-  { value: 'KM', label: 'km' },
-  { value: 'MI', label: 'mi' },
-] as const;
-
 const languageOptions = [
   { value: 'EN', label: 'English' },
   { value: 'DE', label: 'Deutsch' },
@@ -78,60 +68,6 @@ export default function UnitSettings({ initialSettings }: Props) {
         {t('preferences')}
       </h2>
       <ul className={listClass}>
-        <li className="flex min-h-14 items-center gap-3 px-4 py-2.5">
-          <span className="min-w-0 flex-1 font-semibold">{t('weight')}</span>
-          <div
-            role="radiogroup"
-            aria-label={t('weightUnit')}
-            className="inline-grid grid-flow-col gap-1 rounded-card bg-bg p-1"
-          >
-            {weightOptions.map(({ value, label }) => (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={settings.weightUnit === value}
-                disabled={isSaving}
-                onClick={() => handleChange({ ...settings, weightUnit: value })}
-                className={cn(
-                  'min-h-9 rounded-field px-3.5 text-meta font-semibold',
-                  settings.weightUnit === value
-                    ? 'bg-surface-raised text-text-primary'
-                    : 'text-text-tertiary hover:text-text-secondary',
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </li>
-        <li className="flex min-h-14 items-center gap-3 px-4 py-2.5">
-          <span className="min-w-0 flex-1 font-semibold">{t('distance')}</span>
-          <div
-            role="radiogroup"
-            aria-label={t('distanceUnit')}
-            className="inline-grid grid-flow-col gap-1 rounded-card bg-bg p-1"
-          >
-            {distanceOptions.map(({ value, label }) => (
-              <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={settings.distanceUnit === value}
-                disabled={isSaving}
-                onClick={() => handleChange({ ...settings, distanceUnit: value })}
-                className={cn(
-                  'min-h-9 rounded-field px-3.5 text-meta font-semibold',
-                  settings.distanceUnit === value
-                    ? 'bg-surface-raised text-text-primary'
-                    : 'text-text-tertiary hover:text-text-secondary',
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </li>
         <li className="flex min-h-14 items-center gap-3 px-4 py-2.5">
           <span className="min-w-0 flex-1 font-semibold">{t('language')}</span>
           <div
