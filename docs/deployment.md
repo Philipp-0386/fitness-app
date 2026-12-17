@@ -2,7 +2,7 @@
 
 How the production instance at **https://avren.fit** is set up and deployed. The former address https://fit.ringelkamp.dev redirects there.
 
-Status: live since 2026-09-24. Deployment is currently manual (`git pull` + rebuild on the server). CD via GitHub Actions is planned.
+Status: live since 2026-09-24. Images are built by a manually triggered GitHub Actions workflow and pushed to GHCR; the server only pulls them. Deploying on the server is still manual. Automatic deploy via SSH is planned.
 
 Parts of this document are made with AI.
 
@@ -83,7 +83,7 @@ The cloud firewall sits in front of the VM. This matters because Docker writes i
 - SSH login **by key only** (ed25519). Password and keyboard-interactive auth disabled, root login disabled. Config lives in `/etc/ssh/sshd_config.d/00-hardening.conf`; the `00-` prefix makes it win over cloud-init's `50-cloud-init.conf`, since sshd takes the first value per option.
 - Day-to-day work as a **non-root sudo user**, who is also in the `docker` group (effectively root-equivalent; acceptable on a single-user server).
 - **Unattended security upgrades** enabled (`apt-daily*.timer`). Reboots are not automatic; check `/var/run/reboot-required`.
-- **2 GB swap file** (`/swapfile`, registered in `/etc/fstab`) as a buffer for Maven and Next.js builds on 4 GB RAM.
+- **2 GB swap file** (`/swapfile`, registered in `/etc/fstab`), originally a buffer for the Maven and Next.js builds on 4 GB RAM. The builds now run in GitHub Actions; the swap stays as a general buffer.
 - The Hetzner web console is the fallback if SSH ever locks out.
 - **journald retention**: all container logs end up in the host journal (see [Logging](#logging)). `/etc/systemd/journald.conf.d/retention.conf`:
 
@@ -116,7 +116,7 @@ COMPOSE_FILE=compose.yaml:compose.prod.yaml
 COMPOSE_PROFILES=full
 ```
 
-Setting `COMPOSE_FILE` also prevents `compose.override.yaml` from being merged, so the dev ports stay closed. With these two lines, a plain `docker compose up -d --build` starts the full production stack.
+Setting `COMPOSE_FILE` also prevents `compose.override.yaml` from being merged, so the dev ports stay closed. With these two lines, a plain `docker compose up -d` starts the full production stack.
 
 Verification:
 
@@ -249,15 +249,35 @@ Generating a bcrypt hash (leading space keeps it out of shell history):
 
 ## Deploying
 
+### Images
+
+The `Release` workflow (`.github/workflows/release.yml`) builds the backend and frontend images and pushes them to GHCR as `ghcr.io/philipp-0386/fitness-app-<service>`, tagged `latest` and with the commit SHA. It runs only when started by hand (Actions tab, "Run workflow") and only from `main`. It does not run tests itself, so start it only when the last CI run on `main` is green.
+
+`compose.yaml` names these images next to `build:`. `docker compose pull` fetches them, `docker compose up -d --build` still builds locally. `IMAGE_TAG` in `.env` selects a tag other than `latest`.
+
+The packages are private, so the server is logged in to GHCR once with a classic personal access token that has only `read:packages`:
+
+```bash
+echo "<token>" | docker login ghcr.io -u philipp-0386 --password-stdin
+```
+
+When the token expires, `docker compose pull` fails until a new one is set.
+
 ### Regular update
+
+1. Run the `Release` workflow on `main` and wait until it is green.
+2. On the server:
 
 ```bash
 cd ~/fitness-app
 git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 docker compose ps
 docker image prune -f
 ```
+
+Never use `--build` on the server: it would build locally again and overwrite the pulled `latest` image.
 
 Changes are always made locally, committed and pushed. The server only pulls; nothing is edited there permanently.
 ### Fresh setup on a new server
@@ -267,11 +287,11 @@ Changes are always made locally, committed and pushed. The server only pulls; no
 3. `git clone` the repo, `cp .env.example .env`, fill in secrets and the `COMPOSE_*` lines, `chmod 600 .env`.
 4. Point the `A` / `AAAA` records of `@` and `www` (zone `avren.fit`) and of `fit` (zone `ringelkamp.dev`) to the new IPs (DNS only).
 5. `docker compose config | grep -A1 published` → only 80 and 443.
-6. `docker compose up -d --build`, then `docker compose logs caddy` until `certificate obtained successfully` for all three names.
+6. Log in to GHCR (see [Images](#images)), then `docker compose pull`, `docker compose up -d` and `docker compose logs caddy` until `certificate obtained successfully` for all three names.
 
 ### Rollback
 
-- Code: `git checkout <previous-commit>` + `docker compose up -d --build`.
+- Code: set `IMAGE_TAG=<previous-commit-sha>` in `.env`, then `docker compose pull` + `docker compose up -d`. Remove the line again afterwards, otherwise the next deploy stays on that version. Only SHAs that went through the `Release` workflow exist as images.
 - Flyway migrations are forward-only: rolling back the code does not roll back the schema. Migrations should stay backward compatible
 - Whole server: snapshot.
 
@@ -293,5 +313,5 @@ Therefore, on every reset of the production database, also replace `JWT_SECRET` 
 | **Rate limiting on login**                                                      | Unlimited password guessing is currently possible                                                                                                   |
 | **Real client IPs**                                                             | Connections forwarded by `docker-proxy` (e.g. IPv6) arrive at Caddy with the Docker gateway IP (`172.18.0.1`); needed before IP-based rate limiting |
 | **Uptime monitoring**                                                           | Outages are currently noticed only by using the app                                                                                                 |
-| **Regular image updates** (`docker compose pull` + `build --pull`)              | `unattended-upgrades` covers the OS, not container images                                                                                           |
-| **CD via GitHub Actions**                                                       | Build images in CI, push to GHCR tagged with the commit SHA, deploy via SSH with a forced-command deploy key                                        |
+| **Image updates between deploys**                                               | Every deploy pulls current `postgres` and `caddy` images, and the `Release` workflow builds on current base images. Without a deploy, nothing is updated; `unattended-upgrades` covers the OS only |
+| **Automatic deploy via GitHub Actions**                                         | Images are already built in CI (see [Images](#images)); still missing is the deploy via SSH with a forced-command deploy key                        |
