@@ -27,6 +27,11 @@ const languageOptions = [
   { value: 'DE', label: 'Deutsch' },
 ] as const;
 
+const exerciseNameOptions = [
+  { value: true, label: 'English' },
+  { value: false, label: 'Deutsch' },
+] as const;
+
 const noSubscription = () => () => {};
 const readDeviceTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 const noDeviceTimeZoneOnServer = () => null;
@@ -54,7 +59,11 @@ export default function UnitSettings({ initialSettings }: Props) {
     setIsSaving(true);
     try {
       setSettings(await updateSettings(next));
-      if (next.language !== previous.language) router.refresh();
+      if (
+        next.language !== previous.language ||
+        next.englishExerciseNames !== previous.englishExerciseNames
+      )
+        router.refresh();
     } catch (err) {
       setSettings(previous);
       toast.error(errorMessage(err));
@@ -150,6 +159,37 @@ export default function UnitSettings({ initialSettings }: Props) {
             ))}
           </div>
         </li>
+        {settings.language === 'DE' && (
+          <li className="flex min-h-14 items-center gap-3 px-4 py-2.5">
+            <span className="min-w-0 flex-1 font-semibold">{t('exerciseNames')}</span>
+            <div
+              role="radiogroup"
+              aria-label={t('exerciseNames')}
+              className="inline-grid grid-flow-col gap-1 rounded-card bg-bg p-1"
+            >
+              {exerciseNameOptions.map(({ value, label }) => (
+                <button
+                  key={label}
+                  type="button"
+                  role="radio"
+                  aria-checked={settings.englishExerciseNames === value}
+                  disabled={isSaving}
+                  onClick={() =>
+                    handleChange({ ...settings, englishExerciseNames: value })
+                  }
+                  className={cn(
+                    'min-h-9 rounded-field px-3.5 text-meta font-semibold',
+                    settings.englishExerciseNames === value
+                      ? 'bg-surface-raised text-text-primary'
+                      : 'text-text-tertiary hover:text-text-secondary',
+                  )}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </li>
+        )}
         <li className="px-4 py-2.5">
           <div className="flex min-h-9 items-center gap-3">
             <span className="min-w-0 flex-1 font-semibold">{t('timeZone')}</span>

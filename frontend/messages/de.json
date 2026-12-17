@@ -204,7 +204,7 @@
     },
     "region": {
       "UPPER": "Oberkörper",
-      "CORE": "Rumpf",
+      "CORE": "Core",
       "LOWER": "Unterkörper"
     },
     "catalog": {
@@ -423,6 +423,7 @@
     "distance": "Strecke",
     "distanceUnit": "Streckeneinheit",
     "language": "Sprache",
+    "exerciseNames": "Übungsnamen",
     "timeZone": "Zeitzone",
     "deviceTimeZone": "Dein Gerät nutzt {timeZone}.",
     "useDeviceTimeZone": "Zeitzone des Geräts verwenden",

@@ -423,6 +423,7 @@
     "distance": "Distance",
     "distanceUnit": "Distance unit",
     "language": "Language",
+    "exerciseNames": "Exercise Names",
     "timeZone": "Time Zone",
     "deviceTimeZone": "Your device uses {timeZone}.",
     "useDeviceTimeZone": "Use Device Time Zone",

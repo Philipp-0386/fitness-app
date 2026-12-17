@@ -41,6 +41,8 @@ export type Exercise = {
   /** Primary muscles first. */
   muscles: ExerciseMuscle[];
   custom: boolean;
+  /** Every known name of a catalog exercise in all languages, empty for custom exercises. */
+  searchNames: string[];
 };
 
 /** Mirrors the backend CreateExerciseRequest and UpdateExerciseRequest records. */

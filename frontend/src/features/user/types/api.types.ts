@@ -27,6 +27,7 @@ export type UserSettings = {
   distanceUnit: 'KM' | 'MI';
   timeZone: string;
   language: 'EN' | 'DE';
+  englishExerciseNames: boolean;
 };
 
 export type UpdateUserSettingsPayload = {
@@ -34,4 +35,5 @@ export type UpdateUserSettingsPayload = {
   distanceUnit: 'KM' | 'MI';
   timeZone: string;
   language: 'EN' | 'DE';
+  englishExerciseNames: boolean;
 };
