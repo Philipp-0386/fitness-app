@@ -25,6 +25,7 @@ services:
 
   backend:
     profiles: ["full"]
+    image: ghcr.io/philipp-0386/fitness-app-backend:${IMAGE_TAG:-latest}
     build:
       context: ./backend
     environment:
@@ -51,6 +52,7 @@ services:
 
   frontend:
     profiles: ["full"]
+    image: ghcr.io/philipp-0386/fitness-app-frontend:${IMAGE_TAG:-latest}
     build:
       context: ./frontend
     environment:
