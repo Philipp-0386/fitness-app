@@ -23,7 +23,8 @@ public class UserMapper {
                 userSettings.getWeightUnit(),
                 userSettings.getDistanceUnit(),
                 userSettings.getTimeZone(),
-                userSettings.getLanguage()
+                userSettings.getLanguage(),
+                userSettings.isEnglishExerciseNames()
         );
     }
 }

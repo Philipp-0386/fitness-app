@@ -14,10 +14,12 @@ import jakarta.validation.constraints.NotNull;
  * @param distanceUnit Unit in which distances are displayed
  * @param timeZone IANA region id, e.g. {@code Europe/Berlin}
  * @param language Language of the UI and of the translated catalog
+ * @param englishExerciseNames Catalog exercise names in English regardless of the language
  */
 public record UserSettingsUpdateRequest(
         @NotNull WeightUnit weightUnit,
         @NotNull DistanceUnit distanceUnit,
         @NotBlank @ValidTimeZone String timeZone,
-        @NotNull Language language
+        @NotNull Language language,
+        @NotNull Boolean englishExerciseNames
 ) {}

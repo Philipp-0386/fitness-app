@@ -17,6 +17,7 @@ import java.util.List;
  * @param muscles Muscle groups said exercise trains/affects
  * @param custom True for the requesting user's own definition, false for a global catalog entry.
  *               The owning user's id is deliberately not exposed.
+ * @param searchNames Every known name of a catalog exercise (base name and all translations), empty for custom exercises
  */
 public record ExerciseResponse(
         Long id,
@@ -26,6 +27,7 @@ public record ExerciseResponse(
         String description,
         String instructions,
         List<ExerciseMuscleResponse> muscles,
-        boolean custom
+        boolean custom,
+        List<String> searchNames
 ) {
 }
