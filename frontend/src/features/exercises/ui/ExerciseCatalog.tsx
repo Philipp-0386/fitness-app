@@ -41,7 +41,10 @@ export default function ExerciseCatalog({
       (owner === 'all' || exercise.custom) &&
       (type === 'all' || exercise.exerciseType === type) &&
       matchesMuscleFilter(exercise, muscle) &&
-      (!search || exercise.name.toLowerCase().includes(search)),
+      (!search ||
+        [exercise.name, ...exercise.searchNames].some((name) =>
+          name.toLowerCase().includes(search),
+        )),
   );
 
   return (

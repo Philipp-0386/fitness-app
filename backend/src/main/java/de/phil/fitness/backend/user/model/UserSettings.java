@@ -28,6 +28,9 @@ public class UserSettings {
     @Column(name = "LANGUAGE", nullable = false, length = 8)
     private Language language = Language.EN;
 
+    @Column(name = "ENGLISH_EXERCISE_NAMES", nullable = false)
+    private boolean englishExerciseNames = false;
+
     protected UserSettings() {
 
     }

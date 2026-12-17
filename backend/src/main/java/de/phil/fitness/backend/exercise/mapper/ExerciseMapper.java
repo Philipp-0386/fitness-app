@@ -4,12 +4,15 @@ import de.phil.fitness.backend.exercise.dto.*;
 import de.phil.fitness.backend.exercise.model.ExerciseMuscle;
 import de.phil.fitness.backend.exercise.model.ExerciseTranslation;
 import de.phil.fitness.backend.exercise.model.MuscleGroup;
+import de.phil.fitness.backend.user.api.UserLanguageLocaleResolver;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Component;
 
 import de.phil.fitness.backend.exercise.model.Exercise;
 
 import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * Maps {@link Exercise} entities to their response representation, and vice versa.
@@ -25,9 +28,11 @@ public class ExerciseMapper {
         String language = LocaleContextHolder.getLocale().getLanguage();
         boolean english = "en".equals(language);
         ExerciseTranslation translation = english ? null : exercise.getTranslations().get(language);
+        String nameLanguage = UserLanguageLocaleResolver.exerciseNameLocale().getLanguage();
+        ExerciseTranslation nameTranslation = "en".equals(nameLanguage) ? null : exercise.getTranslations().get(nameLanguage);
         return new ExerciseResponse(
                 exercise.getId(),
-                translation != null ? translation.getName() : exercise.getName(),
+                nameTranslation != null ? nameTranslation.getName() : exercise.getName(),
                 exercise.getExerciseType(),
                 exercise.getTrackingType(),
                 translation != null ? translation.getDescription() : exercise.getDescription(),
@@ -43,7 +48,13 @@ public class ExerciseMapper {
                                     muscle.getRole());
                         })
                         .toList(),
+                exercise.getOwnerUserId() != null,
                 exercise.getOwnerUserId() != null
+                        ? List.of()
+                        : Stream.concat(
+                                Stream.of(exercise.getName()),
+                                exercise.getTranslations().values().stream().map(ExerciseTranslation::getName))
+                        .toList()
         );
     }
 
@@ -69,7 +80,7 @@ public class ExerciseMapper {
      * @return Compact DTO
      */
     public ExerciseSummary toSummary(Exercise exercise) {
-        String language = LocaleContextHolder.getLocale().getLanguage();
+        String language = UserLanguageLocaleResolver.exerciseNameLocale().getLanguage();
         ExerciseTranslation translation = "en".equals(language) ? null : exercise.getTranslations().get(language);
         return new ExerciseSummary(
                 exercise.getId(),

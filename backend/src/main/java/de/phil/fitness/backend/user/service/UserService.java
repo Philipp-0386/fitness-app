@@ -223,6 +223,7 @@ public class UserService {
         settings.setDistanceUnit(req.distanceUnit());
         settings.setTimeZone(req.timeZone());
         settings.setLanguage(req.language());
+        settings.setEnglishExerciseNames(req.englishExerciseNames());
         log.info("User settings updated. userId={}", userId);
         return userMapper.toSettingsResponse(settings);
     }
