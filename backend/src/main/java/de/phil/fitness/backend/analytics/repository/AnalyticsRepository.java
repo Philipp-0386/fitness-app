@@ -1,0 +1,27 @@
+package de.phil.fitness.backend.analytics.repository;
+
+import de.phil.fitness.backend.workout.model.Workout;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.Repository;
+import org.springframework.data.repository.query.Param;
+
+import java.time.Instant;
+import java.util.List;
+
+public interface AnalyticsRepository extends Repository<Workout, Long> {
+
+    /**
+     * Returns the start times of the user's completed workouts from the given instant on.
+     * @param userId Id of the requesting user.
+     * @param from Inclusive lower bound.
+     * @return Start times, oldest first.
+     */
+    @Query("""
+        SELECT w.startedAt FROM Workout w
+        WHERE w.userId = :userId
+            AND w.status = de.phil.fitness.backend.workout.model.WorkoutStatus.COMPLETED
+            AND w.startedAt >= :from
+        ORDER BY w.startedAt
+    """)
+    List<Instant> findCompletedStartTimes(@Param("userId") Long userId, @Param("from") Instant from);
+}
