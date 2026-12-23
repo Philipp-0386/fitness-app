@@ -141,7 +141,7 @@ I wanna do this relative to the last tracked workout. Depending on the active pr
 ### Currently planned analytics
 
 - Progression graph per exercise
-- Calender activity display
+- Month calendar on the Progress page, linked from the activity chart on the dashboard (which shows the last 4 weeks)
 
 ## Key Decisions
 
