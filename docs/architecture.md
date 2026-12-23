@@ -55,6 +55,7 @@ through the server-only `*.api.ts` modules, while writes start in a client compo
 ```mermaid
 flowchart TD
     subgraph domain["Domain slices"]
+        analytics --> workout
         workout --> program
         workout --> routine
         workout --> exercise
@@ -80,6 +81,7 @@ flowchart TD
     login --> auth
     tokenrefresh --> auth
     user --> auth
+    analytics --> user
 ```
 
 Each package under `de.phil.fitness.backend` is a slice, and a solid arrow means that classes of
@@ -87,7 +89,8 @@ one slice import classes of the other (an arrow from a group stands for every sl
 domain slices only depend downwards, so `exercise` knows
 none of the others: when an exercise is deleted it publishes an `ExerciseDeletedEvent`, and the
 routine slice listens to it and removes the exercise from its routines (the dotted arrow is that
-runtime flow, the import still points from routine to exercise). The tests check that there are no
+runtime flow, the import still points from routine to exercise). `analytics` only reads: it has no
+entities of its own and queries the workouts, using the time zone from the user settings. The tests check that there are no
 cycles between slices, that the domain direction holds and that `common` depends on no other slice.
 
 ## Domain model
