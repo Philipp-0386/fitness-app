@@ -1,6 +1,7 @@
 package de.phil.fitness.backend.analytics.api;
 
 import de.phil.fitness.backend.analytics.dto.WorkoutActivityResponse;
+import de.phil.fitness.backend.analytics.dto.WorkoutCalendarResponse;
 import de.phil.fitness.backend.analytics.service.AnalyticsService;
 import de.phil.fitness.backend.auth.CurrentUser;
 import de.phil.fitness.backend.common.ErrorResponse;
@@ -12,7 +13,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.time.YearMonth;
 
 /**
  * Controller for read-only evaluations of the authenticated user's training data.
@@ -38,5 +42,10 @@ public class AnalyticsController {
             content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     public ResponseEntity<WorkoutActivityResponse> getWorkoutActivity() {
         return ResponseEntity.ok(analyticsService.findWorkoutActivity(currentUser.currentUserId()));
+    }
+
+    @GetMapping("/calendar")
+    public ResponseEntity<WorkoutCalendarResponse> getWorkoutActivityByMonth(@RequestParam(required = false) YearMonth month) {
+        return ResponseEntity.ok(analyticsService.findWorkoutCalendar(currentUser.currentUserId(), month));
     }
 }
