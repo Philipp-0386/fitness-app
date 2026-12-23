@@ -66,6 +66,11 @@
     "programError": "Dein Programm konnte nicht geladen werden",
     "reload": "Lade die Seite neu, um es erneut zu versuchen.",
     "sections": "Bereiche",
+    "activity": {
+      "title": "Letzte 4 Wochen",
+      "summary": "{count, plural, one {# Trainingstag} other {# Trainingstage}} in den letzten 4 Wochen",
+      "openWorkout": "Workout vom {date} öffnen"
+    },
     "plans": {
       "title": "Pläne",
       "text": "Deine Programme, Routinen und der Übungskatalog"

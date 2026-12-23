@@ -66,6 +66,11 @@
     "programError": "Your program could not be loaded",
     "reload": "Reload the page to try again.",
     "sections": "Sections",
+    "activity": {
+      "title": "Last 4 Weeks",
+      "summary": "{count, plural, one {# training day} other {# training days}} in the last 4 weeks",
+      "openWorkout": "Open workout from {date}"
+    },
     "plans": {
       "title": "Plans",
       "text": "Your programs, routines and the exercise catalog"

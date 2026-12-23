@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ChevronRight, UserRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { ActivityCard, type WorkoutActivity } from '@/features/analytics';
 import { ProgramDayList, type ActiveProgram } from '@/features/programs';
 import type { Routine } from '@/features/routines';
 import type { Workout } from '@/features/workouts/types/api.types';
@@ -15,6 +16,8 @@ type UserHomeProps = {
   program: ActiveProgram | null | Error;
   activeWorkout: Workout | null;
   routines: Routine[];
+  /** null if it could not be loaded, the card is left out then. */
+  activity: WorkoutActivity | null;
 };
 
 export default function UserHome({
@@ -22,6 +25,7 @@ export default function UserHome({
   program,
   activeWorkout,
   routines,
+  activity,
 }: UserHomeProps) {
   const t = useTranslations('userHome');
   const tNav = useTranslations('nav');
@@ -68,6 +72,8 @@ export default function UserHome({
         program &&
         !(program instanceof Error) && <TodayCard program={program} routines={routines} />
       )}
+
+      {activity && <ActivityCard activity={activity} />}
 
       {program instanceof Error ? (
         <section role="alert" className="mt-8" aria-labelledby="program-title">
