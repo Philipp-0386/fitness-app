@@ -11,17 +11,17 @@ import java.util.List;
 public interface AnalyticsRepository extends Repository<Workout, Long> {
 
     /**
-     * Returns the start times of the user's completed workouts from the given instant on.
+     * Returns the id and start time of the user's completed workouts from the given instant on.
      * @param userId Id of the requesting user.
      * @param from Inclusive lower bound.
-     * @return Start times, oldest first.
+     * @return One row per workout, oldest first.
      */
     @Query("""
-        SELECT w.startedAt FROM Workout w
+        SELECT w.id AS workoutId, w.startedAt AS startedAt FROM Workout w
         WHERE w.userId = :userId
             AND w.status = de.phil.fitness.backend.workout.model.WorkoutStatus.COMPLETED
             AND w.startedAt >= :from
         ORDER BY w.startedAt
     """)
-    List<Instant> findCompletedStartTimes(@Param("userId") Long userId, @Param("from") Instant from);
+    List<CalendarEntry> findCompletedByStartTimes(@Param("userId") Long userId, @Param("from") Instant from);
 }

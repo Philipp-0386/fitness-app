@@ -7,10 +7,10 @@ import java.util.List;
  * Days with a completed workout in the user's time zone.
  * @param from Monday three weeks before the current week, first day of the range.
  * @param today Current date of the user, days after it lie in the future.
- * @param days Dates with at least one completed workout, oldest first.
+ * @param days Days with at least one completed workout, each day once, oldest first.
  */
 public record WorkoutActivityResponse(
         LocalDate from,
         LocalDate today,
-        List<LocalDate> days
+        List<ActivityEntry> days
 ) {}
