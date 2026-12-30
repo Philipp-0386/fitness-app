@@ -45,6 +45,14 @@ public class AnalyticsController {
     }
 
     @GetMapping("/calendar")
+    @Operation(summary = "Get the workout calendar of a month", description = "Returns the days of the given month on "
+            + "which the caller completed a workout, in the caller's time zone. Without a month, the caller's current "
+            + "month is returned. A workout counts for the day it was started.")
+    @ApiResponse(responseCode = "200", description = "The month and its active days")
+    @ApiResponse(responseCode = "400", description = "INVALID_PARAMETER: month is not in the format YYYY-MM",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
+    @ApiResponse(responseCode = "401", description = "UNAUTHENTICATED: missing, invalid or expired access token, or a refresh token",
+            content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
     public ResponseEntity<WorkoutCalendarResponse> getWorkoutActivityByMonth(@RequestParam(required = false) YearMonth month) {
         return ResponseEntity.ok(analyticsService.findWorkoutCalendar(currentUser.currentUserId(), month));
     }

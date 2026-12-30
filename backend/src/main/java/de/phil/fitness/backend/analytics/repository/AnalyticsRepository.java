@@ -11,10 +11,10 @@ import java.util.List;
 public interface AnalyticsRepository extends Repository<Workout, Long> {
 
     /**
-     * Returns the id and start time of the user's completed workouts from the given instant on.
+     * Returns the id and start time of the user's completed workouts started within the given range.
      * @param userId Id of the requesting user.
      * @param from Inclusive lower bound.
-     * @param to Higher bound
+     * @param to Exclusive upper bound.
      * @return One row per workout, oldest first.
      */
     @Query("""
