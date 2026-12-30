@@ -10,12 +10,10 @@ At the moment the application is already usable. Tracking of `workouts` works as
 
 The current goal is to finish these tasks:
 
-- Make different unit-type display usable/toggleable (#218)
-- Make application available in german (#179, already started on #235)
 - Add invite-code feature to sign-up (#228)
-  - need to take a look at logs
-- Add quick-start function to dashboard (#212)
+  - need to take a look at logs (still need to do this!)
 - Feedback (#87)
+- Plan and implement analytic/progress features (so far: #259 #281)
 
 - Research open-source visual sources (pictures, gifs) for `exercise` catalog (currently on hold. not needed, but would be a valuable addition)
   - S3 storing? -> Research
@@ -142,6 +140,10 @@ I wanna do this relative to the last tracked workout. Depending on the active pr
 
 - Progression graph per exercise
 - Month calendar on the Progress page, linked from the activity chart on the dashboard (which shows the last 4 weeks)
+
+### Images built by GitHub Actions now
+
+Simply building images in `release` workflow and pulling images on server.
 
 ## Key Decisions
 
