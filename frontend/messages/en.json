@@ -37,6 +37,9 @@
     "privacy": "Privacy Policy",
     "opensInNewTab": "(opens in a new tab)"
   },
+  "activityGrid": {
+    "openWorkout": "Open workout from {date}"
+  },
   "guestHome": {
     "title": "Train with a plan.",
     "intro": "Create your training plans, log your sessions and keep track of your progress in one place.",
@@ -68,8 +71,7 @@
     "sections": "Sections",
     "activity": {
       "title": "Last 4 Weeks",
-      "summary": "{count, plural, one {# training day} other {# training days}} in the last 4 weeks",
-      "openWorkout": "Open workout from {date}"
+      "summary": "{count, plural, one {# training day} other {# training days}} in the last 4 weeks"
     },
     "plans": {
       "title": "Plans",
@@ -499,7 +501,13 @@
   },
   "progress": {
     "title": "Progress",
-    "text": "In development. Records, volume and progression will show up here."
+    "text": "In development. Records, volume and progression will show up here.",
+    "loadError": "Your progress could not be loaded",
+    "calendar": {
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "summary": "{count, plural, one {# training day} other {# training days}} in this month"
+    }
   },
   "workouts": {
     "errorTitle": "Workout",

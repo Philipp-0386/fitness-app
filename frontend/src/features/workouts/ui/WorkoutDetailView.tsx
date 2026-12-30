@@ -21,17 +21,16 @@ const timeOptions = { timeZone: TIME_ZONE, hour: '2-digit', minute: '2-digit' } 
 //a past workout read only: when, how long, and every exercise with its logged sets
 export default function WorkoutDetailView({
   workout,
-  fromToday,
+  back,
 }: {
   workout: Workout;
-  /** Opened from the dashboard, the back link returns there. */
-  fromToday: boolean;
+  /** Target of the back link if the workout was not opened from the history. */
+  back?: { href: string; label: string };
 }) {
   const formatTarget = useFormatTarget();
   const formatSetValues = useFormatSetValues();
   const t = useTranslations('workouts');
   const tCommon = useTranslations('common');
-  const tNav = useTranslations('nav');
   const format = useFormatter();
   const started = new Date(workout.startedAt);
   const setCount = workout.exercises.reduce((sum, entry) => sum + entry.sets.length, 0);
@@ -39,8 +38,8 @@ export default function WorkoutDetailView({
   return (
     <div className="mx-auto flex w-full max-w-app flex-1 flex-col pb-8 lg:max-w-[560px]">
       <TopBar
-        backHref={fromToday ? '/dashboard' : '/history'}
-        backLabel={fromToday ? tNav('today') : t('history.title')}
+        backHref={back?.href ?? '/history'}
+        backLabel={back?.label ?? t('history.title')}
         title={workout.name}
         inSplitView
         action={
