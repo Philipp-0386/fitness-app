@@ -1,9 +1,10 @@
-# Builds and pushes the docker images on demand
+# Builds and pushes the docker images and creates a GitHub Release for every pushed version tag
 
 name: Release
 
 on:
-  workflow_dispatch:
+  push:
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -12,7 +13,6 @@ permissions:
 jobs:
   images:
     name: docker images
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -34,6 +34,20 @@ jobs:
           push: true
           tags: |
             ghcr.io/philipp-0386/fitness-app-${{ matrix.service }}:latest
-            ghcr.io/philipp-0386/fitness-app-${{ matrix.service }}:${{ github.sha }}
+            ghcr.io/philipp-0386/fitness-app-${{ matrix.service }}:${{ github.ref_name }}
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,scope=${{ matrix.service }},mode=max
+
+  release:
+    name: github release
+    needs: images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create release
+        run: gh release create "$TAG" --repo "$REPO" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
