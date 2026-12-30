@@ -2,7 +2,7 @@
 
 How the production instance at **https://avren.fit** is set up and deployed. The former address https://fit.ringelkamp.dev redirects there.
 
-Status: live since 2026-09-24. Images are built by a manually triggered GitHub Actions workflow and pushed to GHCR; the server only pulls them. Deploying on the server is still manual. Automatic deploy via SSH is planned.
+Status: live since 2026-09-24. Pushing a version tag builds the images in GitHub Actions, pushes them to GHCR and creates a GitHub Release; the server only pulls them. Deploying on the server is still manual. Automatic deploy via SSH is planned.
 
 Parts of this document are made with AI.
 
@@ -251,7 +251,9 @@ Generating a bcrypt hash (leading space keeps it out of shell history):
 
 ### Images
 
-The `Release` workflow (`.github/workflows/release.yml`) builds the backend and frontend images and pushes them to GHCR as `ghcr.io/philipp-0386/fitness-app-<service>`, tagged `latest` and with the commit SHA. It runs only when started by hand (Actions tab, "Run workflow") and only from `main`. It does not run tests itself, so start it only when the last CI run on `main` is green.
+The `Release` workflow (`.github/workflows/release.yml`) runs on every pushed tag matching `v*`. It builds the backend and frontend images, pushes them to GHCR as `ghcr.io/philipp-0386/fitness-app-<service>`, tagged `latest` and with the version (e.g. `v1.2.0`), and then creates a GitHub Release with generated notes listing the PRs since the previous tag. The latest release is the version running in production.
+
+The workflow does not run tests itself and does not check the branch. Tag only commits on `main` whose CI run is green. Versions follow `vMAJOR.MINOR.PATCH`: MAJOR for changes that break existing data or workflows, MINOR for new features, PATCH for fixes. The first release is `v1.0.0`.
 
 `compose.yaml` names these images next to `build:`. `docker compose pull` fetches them, `docker compose up -d --build` still builds locally. `IMAGE_TAG` in `.env` selects a tag other than `latest`.
 
@@ -265,8 +267,17 @@ When the token expires, `docker compose pull` fails until a new one is set.
 
 ### Regular update
 
-1. Run the `Release` workflow on `main` and wait until it is green.
-2. On the server:
+1. Tag the current `main` and push the tag:
+
+```bash
+git checkout main
+git pull
+git tag v1.2.0
+git push origin v1.2.0
+```
+
+2. Wait until the `Release` workflow is green.
+3. On the server:
 
 ```bash
 cd ~/fitness-app
@@ -291,7 +302,7 @@ Changes are always made locally, committed and pushed. The server only pulls; no
 
 ### Rollback
 
-- Code: set `IMAGE_TAG=<previous-commit-sha>` in `.env`, then `docker compose pull` + `docker compose up -d`. Remove the line again afterwards, otherwise the next deploy stays on that version. Only SHAs that went through the `Release` workflow exist as images.
+- Code: set `IMAGE_TAG=<previous-version>` (e.g. `v1.1.0`) in `.env`, then `docker compose pull` + `docker compose up -d`. Remove the line again afterwards, otherwise the next deploy stays on that version.
 - Flyway migrations are forward-only: rolling back the code does not roll back the schema. Migrations should stay backward compatible
 - Whole server: snapshot.
 

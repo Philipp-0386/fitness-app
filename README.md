@@ -3,11 +3,12 @@
 A backend-focused fitness tracking application, with the idea to go beyond a simple CRUD app by adding domain logic such as one-rep-max prediction. This is a personal side project i maintain besides uni.
 
 Status:
-The app runs permanently in production, the schema is managed by Flyway (not frozen yet) and token based authentication works including token refresh (revocation is still open). The first domain slices, `exercise` and `routine`, are fully accessible through the backend. The frontend has been reworked with a mobile-first design, but exercises and routines can only be viewed there so far. Editing them and the actual workout tracking come next. For more insights on the domain,[ here](/docs/domain_notes.md).
+The app runs permanently in production, v1.0.0 is the first versioned release. Workout tracking is fully functional: the core domain slices `exercise`, `routine`, `program` and `workout` are available in the backend and in the mobile-first frontend. Not every feature is finished yet, but the app can be used for tracking end to end. The schema is managed by Flyway with forward-only migrations, and token based authentication works including token refresh and revocation. For more insights on the domain,[ here](/docs/domain_notes.md).
 
-The application is deployed under [avren.fit](https://avren.fit/) (the former address fit.ringelkamp.dev redirects there), but signups are currently fully closed. (Prod-Version: merge commit of PR#270 1010fb5)
+The application is deployed under [avren.fit](https://avren.fit/) (the former address fit.ringelkamp.dev redirects there), but signups are currently fully closed. The deployed version is the latest entry under [Releases](https://github.com/Philipp-0386/fitness-app/releases).
 
 Current focus:
+Analytics (the `analytics` slice) and bug fixes.
 
 [For more insights](././docs/general_planning.md#what-now)
 
@@ -91,8 +92,11 @@ The production stack runs on a single server from the same `compose.yaml`, exten
 - `SPRING_PROFILES_ACTIVE=prod`, so the dev test users are never loaded.
 - No app ports are published. Caddy (`Caddyfile`) is the only entry point on 80/443,
   terminates TLS with an automatic certificate and proxies to the frontend.
-- The server's `.env` sets `COMPOSE_FILE=compose.yaml:compose.prod.yaml`, so the usual
-  `docker compose --profile full up -d --build` starts the prod stack.
+- The server's `.env` sets `COMPOSE_FILE=compose.yaml:compose.prod.yaml`, so a plain
+  `docker compose up -d` starts the prod stack.
+- The server does not build. Pushing a version tag (`v*`) builds the images in GitHub
+  Actions, pushes them to GHCR and creates a GitHub Release; the server pulls them.
+  Details in [docs/deployment.md](docs/deployment.md#deploying).
 
 The `prod` profile seeds two accounts (`admin` and one regular user) from the `prod`
 Flyway location. Their bcrypt hashes come from `SEED_ADMIN_PASSWORD_HASH` and
