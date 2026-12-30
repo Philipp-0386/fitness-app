@@ -37,6 +37,9 @@
     "privacy": "Datenschutz",
     "opensInNewTab": "(öffnet in neuem Tab)"
   },
+  "activityGrid": {
+    "openWorkout": "Workout vom {date} öffnen"
+  },
   "guestHome": {
     "title": "Trainiere mit Plan.",
     "intro": "Erstelle deine Trainingspläne, halte deine Workouts fest und behalte deinen Fortschritt an einem Ort im Blick.",
@@ -68,8 +71,7 @@
     "sections": "Bereiche",
     "activity": {
       "title": "Letzte 4 Wochen",
-      "summary": "{count, plural, one {# Trainingstag} other {# Trainingstage}} in den letzten 4 Wochen",
-      "openWorkout": "Workout vom {date} öffnen"
+      "summary": "{count, plural, one {# Trainingstag} other {# Trainingstage}} in den letzten 4 Wochen"
     },
     "plans": {
       "title": "Pläne",
@@ -499,7 +501,13 @@
   },
   "progress": {
     "title": "Fortschritt",
-    "text": "In Entwicklung. Bestleistungen, Volumen und Progression erscheinen hier."
+    "text": "In Entwicklung. Bestleistungen, Volumen und Progression erscheinen hier.",
+    "loadError": "Dein Fortschritt konnte nicht geladen werden",
+    "calendar": {
+      "previousMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat",
+      "summary": "{count, plural, one {# Trainingstag} other {# Trainingstage}} in diesem Monat"
+    }
   },
   "workouts": {
     "errorTitle": "Workout",

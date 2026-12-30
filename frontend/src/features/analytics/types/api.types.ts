@@ -9,3 +9,10 @@ export type WorkoutActivity = {
   today: string;
   days: ActivityEntry[];
 };
+
+export type WorkoutCalendar = {
+  /** YYYY-MM */
+  month: string;
+  today: string;
+  days: ActivityEntry[];
+};
